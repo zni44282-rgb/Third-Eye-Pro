@@ -1,38 +1,16 @@
 <!DOCTYPE html><html lang="my"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Third Eye</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png"><meta name="apple-mobile-web-app-capable" content="yes">
 <style>body{margin:0;background:#0e0c18;color:#fbf7ec;font-family:sans-serif;padding:env(safe-area-inset-top) 14px 14px}button,textarea{box-sizing:border-box;width:100%;margin:6px 0;padding:14px;border-radius:12px;border:1px solid #e6b84c;background:#1c182a;color:inherit;font-size:16px}code{word-break:break-all;user-select:all}iframe{position:fixed;inset:env(safe-area-inset-top) 0 0;width:100%;height:calc(100% - env(safe-area-inset-top));border:0;background:#fff}#x{position:fixed;right:10px;bottom:20px;width:auto}</style></head><body><div id="v"></div><script>
-const $=document.getElementById('v'),enc=new TextEncoder(),C=crypto.subtle;
-const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))),un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-const db=()=>new Promise((ok,no)=>{const r=indexedDB.open('te',1);r.onupgradeneeded=()=>r.result.createObjectStore('s');r.onsuccess=()=>ok(r.result);r.onerror=no});
-async function io(k,val){const d=await db();return new Promise((ok,no)=>{const t=d.transaction('s',val===undefined?'readonly':'readwrite'),s=t.objectStore('s'),r=val===undefined?s.get(k):s.put(val,k);t.oncomplete=()=>ok(r.result);t.onerror=no})}
-const M='6R20r0mfYlyCo7vDdjnBYcSK2ZTpr0+IHBMhCrkdDWs=',PUB='MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxRe6thZIeA6gAQFK+qBnMvabfC3ulHIlA2MJqcu8eGieKleZbzkt9NkAPec9zj5PHPkBDTHG91PQYWRNLw+3zc9j2ATjd2eJe/ptNTXcJoKR4Ue4E/rb5xb2d5LEdkH+p7thw0ZAZDFdYECxfLHYoFSYeMWOV7B+rJK17Py+wJQ3AdjBncrYXfzvyjMGjWIn5wS7mKLUw1D3PsvFw5ioDJB7CmUIUP4e6cY4hyrcguNX7E/pIgSwCIDqLf2FmKsBwa0Zh9FI1MDkEDVAL60acdGaSvtGrJvIr4l7/QXmImXwoF+BNWTQsAlDd2fcoczuqGr4ir9L1SNGoZopRT1VKQIDAQAB',PRE='NVXWK2DUMV2GW6LBO44TO-',SUF='-bW9laHRldGt5YXc5Nw==';
-async function device(){let d=await io('id');if(!d){d=[...crypto.getRandomValues(new Uint8Array(8))].map(x=>x.toString(16).padStart(2,'0')).join('').toUpperCase();await io('id',d)}return d}
-const u64=s=>un(s.replace(/-/g,'+').replace(/_/g,'/').padEnd(Math.ceil(s.length/4)*4,'='));
-async function open_(code){const k=code.replace(/\s+/g,'');if(!k.startsWith(PRE)||!k.endsWith(SUF))throw'Key မမှန်ပါ';
- const q=k.slice(PRE.length,-SUF.length).split('.');if(q.length!=2)throw'Key မမှန်ပါ';
- const p=u64(q[0]),pk=await C.importKey('spki',un(PUB),{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['verify']);
- if(!await C.verify('RSASSA-PKCS1-v1_5',pk,u64(q[1]),p))throw'Key မမှန်ပါ';
- const f=new TextDecoder().decode(p).split('|');if(f.length!=3||f[2].length!=9)throw'Key မမှန်ပါ';
- if(f[0].toUpperCase()!=await device())throw'ဤဖုန်းအတွက် Key မဟုတ်ပါ';
- const exp=Number(f[1]),now=Date.now(),seen=await io('seen')||0;
- if(now<seen-864e5)throw'ဖုန်းအချိန် မမှန်ပါ';
- if(!(exp>0)||await io('end_'+exp))throw'Key သက်တမ်း ကုန်ပါပြီ';
- if(now>=exp){await io('end_'+exp,1);throw'Key သက်တမ်း ကုန်ပါပြီ'}
- await io('seen',Math.max(now,seen));
- const d=new Uint8Array(await(await fetch('data.bin')).arrayBuffer());
+const $=document.getElementById('v'),C=crypto.subtle;
+const un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const M='6R20r0mfYlyCo7vDdjnBYcSK2ZTpr0+IHBMhCrkdDWs=';
+async function load(){const d=new Uint8Array(await(await fetch('data.bin')).arrayBuffer());
  const mk=await C.importKey('raw',un(M).reverse(),'AES-GCM',false,['decrypt']);
  return JSON.parse(new TextDecoder().decode(await C.decrypt({name:'AES-GCM',iv:d.slice(0,12)},mk,d.slice(12))))}
 function el(tag,text,click){const e=document.createElement(tag);e.textContent=text;if(click)e.onclick=click;$.append(e);return e}
 function menu(P){const st=[P];const draw=()=>{$.textContent='';el('h3','Third Eye');if(st.length>1)el('button','← နောက်သို့',()=>history.back());
  st[st.length-1].forEach(p=>el('button',p.t,()=>{history.pushState(1,'');if(p.s){st.push(p.s);return draw()}const f=el('iframe','');f.srcdoc=p.h;el('button','← နောက်သို့',()=>history.back()).id='x'}))};
  onpopstate=()=>{if(!document.querySelector('iframe')&&st.length>1)st.pop();draw()};draw()}
-async function gate(msg){$.textContent='';el('h3','Key ထည့်ရန်');
- if(!(matchMedia('(display-mode:standalone)').matches||navigator.standalone))el('p','အရင်ဆုံး "Add to Home Screen" လုပ်ပြီး icon မှ ဖွင့်ပါ (iPhone: Share ခလုတ်မှ)။ ထို့နောက် Device ID ကို ပို့ပါ။');
- const id=await device();el('p','Device ID');el('code',id);
- el('button','Device ID ကူးမည်',()=>navigator.clipboard.writeText(id));
- const t=el('textarea','');t.placeholder='Key';el('button','ဖွင့်မည်',async()=>{try{const P=await open_(t.value);await io('key',t.value);menu(P)}catch(e){gate(typeof e=='string'?e:'Key မမှန်ပါ')}});
- if(msg)el('p',msg)}
 (async()=>{if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
- if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
- const k=await io('key');if(!k)return gate();try{menu(await open_(k))}catch(e){gate(typeof e=='string'?e:'ပြန်ဖွင့်၍ မရပါ')}})();
+ try{menu(await load())}catch(e){$.textContent='';el('h3','Third Eye');el('p','ပြန်ဖွင့်၍ မရပါ')}})();
 </script></body></html>
