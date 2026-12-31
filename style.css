@@ -1,0 +1,455 @@
+@font-face{font-family:'MhkFont1';src:url('font1.ttf') format('truetype');font-display:swap}
+@font-face{font-family:'MhkFont2';src:url('font2.ttf') format('truetype');font-display:swap}
+@font-face{font-family:'MhkFont3';src:url('font3.ttf') format('truetype');font-display:swap}
+@font-face{font-family:'MhkFont4';src:url('font4.ttf') format('truetype');font-display:swap}
+@font-face{font-family:'MhkFont5';src:url('font5.ttf') format('truetype');font-display:swap}
+@font-face{font-family:'MhkFont6';src:url('font6.ttf') format('truetype');font-display:swap}
+
+:root{
+  --bg-grad:
+    radial-gradient(circle at 16% 10%,rgba(68,108,245,.22),transparent 42%),
+    radial-gradient(circle at 86% 20%,rgba(148,96,255,.18),transparent 40%),
+    radial-gradient(circle at 50% 92%,rgba(34,64,178,.24),transparent 54%),
+    linear-gradient(180deg,#04060f 0%,#090f24 52%,#050712 100%);
+  --surface:rgba(12,18,40,.82);
+  --surface-2:rgba(16,24,54,.88);
+  --glass-bg:linear-gradient(155deg,rgba(22,36,78,.86),rgba(7,11,26,.94) 56%,rgba(18,28,68,.9));
+  --glass-border:rgba(176,136,255,.58);
+  --glass-highlight:rgba(196,172,255,.24);
+  --glass-shadow:0 10px 28px rgba(2,4,16,.66),inset 0 1px 0 rgba(214,194,255,.24),inset 0 0 18px rgba(148,104,255,.2);
+  --card-navy-bg:linear-gradient(155deg,#121f48 0%,#060a18 54%,#0d183b 100%);
+  --card-navy-border:rgba(182,140,255,.68);
+  --card-navy-shadow:0 12px 30px rgba(2,5,20,.72),0 0 14px rgba(154,108,255,.22),inset 0 1px 0 rgba(226,208,255,.32),inset 0 0 18px rgba(148,104,255,.24);
+  --text:#f3f2ff;
+  --muted:#b4bddb;
+  --accent:#b394ff;
+  --gold:#f1d390;
+  --border:rgba(166,128,255,.38);
+  --header-bg:radial-gradient(circle at 72% 38%,rgba(146,102,255,.34),transparent 54%),linear-gradient(145deg,#172052,#0a0e24 68%,#141540);
+  --wheel-bg:radial-gradient(circle,rgba(82,102,235,.26) 0%,rgba(8,12,28,.88) 64%,transparent 72%);
+  --font-family:'MhkFont1',system-ui,sans-serif;
+  color-scheme:dark;
+}
+[data-theme="light"]{
+  --bg-grad:
+    radial-gradient(circle at 14% 8%,rgba(148,104,255,.18),transparent 44%),
+    radial-gradient(circle at 88% 18%,rgba(88,124,242,.16),transparent 42%),
+    radial-gradient(circle at 50% 94%,rgba(130,88,242,.14),transparent 54%),
+    linear-gradient(180deg,#f3f1ff 0%,#e9e5fc 52%,#f6f5ff 100%);
+  --surface:rgba(255,255,255,.82);
+  --surface-2:rgba(246,243,255,.9);
+  --glass-bg:linear-gradient(155deg,rgba(255,255,255,.9),rgba(235,230,255,.8) 58%,rgba(222,214,255,.84));
+  --glass-border:rgba(134,92,232,.48);
+  --glass-highlight:rgba(255,255,255,.88);
+  --glass-shadow:0 10px 26px rgba(32,28,92,.14),inset 0 1px 0 rgba(255,255,255,.92),inset 0 0 16px rgba(146,104,248,.14);
+  --card-navy-bg:linear-gradient(155deg,#152452 0%,#080d20 55%,#101c42 100%);
+  --card-navy-border:rgba(164,120,255,.78);
+  --card-navy-shadow:0 12px 26px rgba(14,18,54,.36),0 0 14px rgba(148,104,255,.26),inset 0 1px 0 rgba(226,208,255,.38),inset 0 0 18px rgba(154,108,255,.26);
+  --text:#1f1d38;
+  --muted:#5e5a7e;
+  --accent:#5638a8;
+  --gold:#b5862a;
+  --border:rgba(130,92,218,.32);
+  --header-bg:radial-gradient(circle at 72% 38%,rgba(154,114,255,.35),transparent 54%),linear-gradient(145deg,#25286e,#12143d 68%,#201b5e);
+  --wheel-bg:radial-gradient(circle,rgba(128,112,248,.22) 0%,rgba(238,234,255,.84) 64%,transparent 72%);
+  color-scheme:light;
+}
+[data-font="font1"]{--font-family:'MhkFont1',system-ui,sans-serif}
+[data-font="font2"]{--font-family:'MhkFont2',system-ui,sans-serif}
+[data-font="font3"]{--font-family:'MhkFont3',system-ui,sans-serif}
+[data-font="font4"]{--font-family:'MhkFont4',system-ui,sans-serif}
+[data-font="font5"]{--font-family:'MhkFont5',system-ui,sans-serif}
+[data-font="font6"]{--font-family:'MhkFont6',system-ui,sans-serif}
+
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{
+  margin:0;
+  background:var(--bg-grad);
+  background-attachment:fixed;
+  color:var(--text);
+  font-family:var(--font-family);
+}
+main{max-width:760px;margin:auto;padding:18px 14px 38px}
+
+/* Header & Live MHK Tarot Emblem */
+header{
+  background:var(--header-bg);
+  color:#fff;
+  border-radius:24px;
+  padding:16px 18px 14px;
+  border:1.5px solid rgba(178,144,255,.48);
+  box-shadow:0 12px 30px rgba(10,10,42,.42),inset 0 1px 0 rgba(255,255,255,.24);
+  position:relative;
+  overflow:hidden;
+}
+.header-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{min-width:0}
+.brand small{color:#f1d390;letter-spacing:.5px;font-weight:600}
+h1{margin:2px 0 0;font-size:1.55rem;line-height:1.25}
+h2{font-size:1.05rem;margin:0;color:var(--accent)}
+p{line-height:1.7;margin:.45rem 0}
+header > p{margin:6px 0 0;font-size:.9rem;color:rgba(240,238,255,.88)}
+
+.mhk-emblem{
+  margin-left:auto;
+  margin-right:6px;
+  width:78px;
+  height:78px;
+  flex-shrink:0;
+  position:relative;
+  display:grid;
+  place-items:center;
+}
+.mhk-halo{
+  position:absolute;
+  inset:-4px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(192,156,255,.48) 0%,rgba(123,82,230,.15) 60%,transparent 72%);
+  animation:mhk-pulse 3.6s ease-in-out infinite;
+}
+.mhk-ring-outer{
+  position:absolute;
+  inset:2px;
+  border-radius:50%;
+  border:2px dashed rgba(241,211,144,.9);
+  box-shadow:inset 0 0 0 3px rgba(208,186,255,.24),0 0 12px rgba(176,136,255,.42);
+  animation:mhk-spin-cw 22s linear infinite;
+}
+.mhk-sym{
+  position:absolute;
+  font-size:9px;
+  line-height:1;
+  color:#ffecb8;
+  text-shadow:0 0 6px rgba(241,211,144,.9);
+}
+.mhk-sym.s1{top:-5px;left:50%;transform:translateX(-50%)}
+.mhk-sym.s2{right:-5px;top:50%;transform:translateY(-50%)}
+.mhk-sym.s3{bottom:-5px;left:50%;transform:translateX(-50%)}
+.mhk-sym.s4{left:-5px;top:50%;transform:translateY(-50%)}
+
+.mhk-ring-inner{
+  position:absolute;
+  inset:12px;
+  border-radius:50%;
+  border:1.5px solid rgba(241,211,144,.88);
+  border-top-color:#fff4c4;
+  border-bottom-color:rgba(192,156,255,.9);
+  animation:mhk-spin-ccw 14s linear infinite;
+}
+.mhk-coin{
+  position:relative;
+  z-index:2;
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:radial-gradient(circle at 36% 30%,#fff5c8 0%,#e6ba4c 46%,#b57f1e 85%,#7d520e 100%);
+  border:2px solid #fff3cc;
+  box-shadow:0 3px 10px rgba(12,6,34,.55),inset 0 0 0 2px rgba(138,90,18,.52);
+  color:#1a1438;
+  font-family:Georgia,serif;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.6px;
+  animation:mhk-float 4s ease-in-out infinite;
+}
+
+@keyframes mhk-spin-cw{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes mhk-spin-ccw{from{transform:rotate(360deg)}to{transform:rotate(0deg)}}
+@keyframes mhk-pulse{0%,100%{transform:scale(.94);opacity:.72}50%{transform:scale(1.07);opacity:1}}
+@keyframes mhk-float{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+
+.icon-btn{
+  align-self:flex-start;
+  min-height:42px;
+  min-width:42px;
+  padding:6px 10px;
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,.28);
+  background:rgba(255,255,255,.12);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  color:#fff;
+  font-size:1.1rem;
+}
+
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+button{
+  font:inherit;
+  cursor:pointer;
+  border:1.5px solid var(--border);
+  border-radius:14px;
+  background:var(--surface);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  color:var(--text);
+  min-height:44px;
+  padding:8px 14px;
+  box-shadow:0 4px 14px rgba(10,14,48,.14);
+  transition:transform .14s,border-color .18s,box-shadow .18s;
+}
+button:active{transform:scale(.97)}
+.actions button:disabled{opacity:.55;cursor:wait}
+
+.mode-group-title{margin:18px 0 0;font-size:.96rem;color:var(--gold);letter-spacing:.2px}
+[data-theme="light"] .mode-group-title{color:var(--accent)}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:12px 0 18px}
+.modes button{
+  min-height:74px;
+  font-weight:700;
+  background:var(--glass-bg);
+  border:1.5px solid var(--glass-border);
+  box-shadow:var(--glass-shadow);
+}
+.calendar-modes button{min-height:60px}
+.mode-utility-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.font-badge{font-size:.75rem;padding:2px 9px;border-radius:999px;background:var(--accent);color:#fff;font-weight:600}
+
+.reading-period{
+  width:fit-content;
+  max-width:100%;
+  padding:6px 12px;
+  border:1.5px solid var(--glass-border);
+  border-radius:12px;
+  background:var(--glass-bg);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  color:var(--gold);
+  font-weight:600;
+  font-size:.9rem;
+  box-shadow:var(--glass-shadow);
+}
+[data-theme="light"] .reading-period{color:var(--accent)}
+
+/* Tarot Card Frames (Midnight Black-Blue BG + Purple Crystal Glass Border + Footer) */
+#picked,#result-cards{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:14px 0}
+#picked figure,#result-cards figure{flex:0 1 clamp(104px,30%,154px)}
+#picked figure:only-child,#result-cards figure:only-child{flex-basis:clamp(162px,58%,246px)}
+
+figure.tarot-card-frame{
+  margin:0;
+  padding:8px 8px 6px;
+  border-radius:16px;
+  background:var(--card-navy-bg);
+  border:1.5px solid var(--card-navy-border);
+  box-shadow:var(--card-navy-shadow);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  position:relative;
+  overflow:hidden;
+  transition:opacity .22s ease,transform .32s cubic-bezier(.22,1,.36,1);
+}
+figure.tarot-card-frame::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  background:linear-gradient(135deg,rgba(202,174,255,.28) 0%,transparent 36%,transparent 70%,rgba(140,104,255,.22) 100%);
+  pointer-events:none;
+}
+.card-img-wrap{
+  aspect-ratio:4/7;
+  padding:3px;
+  border-radius:10px;
+  border:1px solid rgba(188,150,255,.55);
+  background:linear-gradient(160deg,#050814,#0d1738);
+  box-shadow:inset 0 0 10px rgba(154,112,255,.26);
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+}
+figure.tarot-card-frame img{display:block;width:100%;height:100%;border-radius:7px;object-fit:contain}
+figcaption{margin-top:6px;line-height:1.35;font-size:.78rem;font-weight:600;color:#d8c8ff}
+.card-brand-footer{
+  margin-top:6px;
+  padding-top:4px;
+  border-top:1px solid rgba(176,140,255,.32);
+  text-align:right;
+  font-size:.6rem;
+  line-height:1.2;
+  letter-spacing:.15px;
+  color:#f1d390;
+  font-weight:600;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+#picked figure:only-child .card-brand-footer,
+#result-cards figure:only-child .card-brand-footer{
+  font-size:.72rem;
+  padding-top:5px;
+}
+
+/* Pending & Landed Card Flight States */
+figure.card-pending{opacity:0;transform:scale(.92)}
+figure.card-landed{animation:card-settle .4s cubic-bezier(.22,1,.36,1) both}
+@keyframes card-settle{
+  0%{opacity:.65;transform:scale(1.05);box-shadow:0 0 26px rgba(178,136,255,.78),var(--card-navy-shadow)}
+  100%{opacity:1;transform:scale(1);box-shadow:var(--card-navy-shadow)}
+}
+
+/* Flying Card: 360° x 4 Full Spins + Smooth Flip while Sliding Up */
+.flying-card{
+  position:fixed;
+  z-index:9999;
+  pointer-events:none;
+  transform-origin:center center;
+  perspective:950px;
+  will-change:transform;
+  transition:transform 1.08s cubic-bezier(.2,.85,.25,1);
+}
+.flying-card-inner{
+  width:100%;
+  height:100%;
+  position:relative;
+  transform-origin:center center;
+  transform-style:preserve-3d;
+  will-change:transform;
+  transition:transform 1.08s cubic-bezier(.2,.85,.25,1);
+}
+.flying-card.is-flying .flying-card-inner{
+  transform:rotateZ(1440deg) rotateY(180deg);
+}
+.flying-face{
+  position:absolute;
+  inset:0;
+  border-radius:8px;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  overflow:hidden;
+  border:1.5px solid rgba(192,154,255,.88);
+  box-shadow:0 12px 30px rgba(4,8,28,.72),0 0 20px rgba(174,132,255,.58);
+}
+.flying-back{
+  display:grid;
+  place-items:center;
+  background:linear-gradient(145deg,#13214d,#050916);
+}
+.flying-back img{width:76%;height:76%;object-fit:contain}
+.flying-front{
+  transform:rotateY(180deg);
+  background:linear-gradient(145deg,#0d1738,#050814);
+}
+.flying-front img{width:100%;height:100%;object-fit:contain;display:block}
+
+#question-box textarea{
+  display:block;
+  width:100%;
+  font:inherit;
+  margin:8px 0;
+  padding:10px 12px;
+  border:1.5px solid var(--glass-border);
+  border-radius:14px;
+  background:var(--surface);
+  color:var(--text);
+}
+.cta-center-wrap{display:flex;justify-content:center;margin:14px 0}
+.primary-cta{
+  background:linear-gradient(135deg,#6f4de8,#2b2c86);
+  color:#fff;
+  border:1.5px solid rgba(206,184,255,.78);
+  font-weight:700;
+  padding:10px 26px;
+  min-height:46px;
+  box-shadow:0 8px 22px rgba(62,48,176,.46);
+}
+
+/* Reading Result Card */
+.reading-card{
+  background:var(--glass-bg);
+  border:1.5px solid var(--glass-border);
+  border-radius:18px;
+  padding:16px 16px 14px;
+  margin:14px 0;
+  box-shadow:var(--glass-shadow);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+}
+#ai-answer{white-space:pre-wrap;line-height:1.82}
+#ai-answer strong{color:var(--gold)}
+[data-theme="light"] #ai-answer strong{color:var(--accent)}
+.reading-footer{
+  margin-top:16px;
+  padding-top:10px;
+  border-top:1px dashed var(--glass-border);
+  text-align:right;
+  font-size:.82rem;
+  color:var(--gold);
+  font-weight:600;
+}
+[data-theme="light"] .reading-footer{color:var(--accent)}
+#result-question{text-align:center;font-weight:700;overflow-wrap:anywhere;white-space:pre-wrap;margin:12px 0;color:var(--gold)}
+[data-theme="light"] #result-question{color:var(--accent)}
+.result-bottom-actions{display:flex;justify-content:center;gap:10px;margin-top:16px}
+.close-cta{min-width:130px;background:var(--glass-bg);border:1.5px solid var(--glass-border);font-weight:700;box-shadow:var(--glass-shadow)}
+
+[hidden]{display:none !important}
+
+/* Shuffle & Spinning Wheel (Midnight Black-Blue Cards + Purple Glass Rim) */
+.shuffle-stage{position:relative;height:188px;overflow:hidden;isolation:isolate;perspective:420px}
+.shuffle-card{
+  position:absolute;left:50%;top:42px;width:58px;height:87px;
+  display:grid;place-items:center;border:1.5px solid rgba(190,152,255,.82);border-radius:9px;
+  background:linear-gradient(145deg,#13214d,#050916);color:#ffdb89;
+  box-shadow:0 4px 12px rgba(4,8,28,.6),inset 0 0 0 1px rgba(241,211,144,.38);
+  animation:riffle 2250ms cubic-bezier(.35,.13,.35,1) var(--delay) both;
+}
+@keyframes riffle{
+  0%{transform:translateX(-50%) translateY(calc(var(--depth) * -.38px))}
+  24%,35%{transform:translateX(calc(-50% + var(--side) * clamp(46px,19vw,104px))) translateY(calc(var(--depth) * -.45px)) rotate(calc(var(--side) * 16deg))}
+  55%{transform:translateX(calc(-50% + var(--side) * 32px)) translateY(-23px) rotate(calc(var(--side) * 8deg)) rotateX(-24deg)}
+  72%{transform:translateX(-50%) translateY(calc(var(--depth) * -.45px)) rotate(calc(var(--side) * 3deg))}
+  100%{transform:translateX(-50%) translateY(calc(var(--depth) * -.38px))}
+}
+
+#grid.wheel{
+  display:block;
+  position:relative;
+  width:min(94vw,380px);
+  height:min(94vw,380px);
+  margin:14px auto;
+  border-radius:50%;
+  background:var(--wheel-bg);
+  box-shadow:0 0 36px rgba(102,94,238,.22);
+}
+.wheel-ring{position:absolute;inset:0;transform-origin:center center;pointer-events:none}
+.wheel-ring.outer{animation:wheel-spin 42s linear infinite}
+.wheel-ring.inner{animation:wheel-spin-reverse 32s linear infinite}
+.wheel-center{
+  position:absolute;left:50%;top:50%;width:58px;height:58px;transform:translate(-50%,-50%);
+  border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle,#1b2c66 0%,#0b1330 70%,#050814 100%);
+  color:#ffdb89;
+  border:2px solid rgba(190,152,255,.82);
+  box-shadow:0 4px 16px rgba(4,8,28,.65),0 0 14px rgba(164,124,255,.45);
+  pointer-events:none;
+}
+.wheel-center img{width:72%;height:72%;object-fit:contain;pointer-events:none}
+#grid.wheel .back{
+  position:absolute;left:50%;top:50%;width:34px;height:52px;min-height:0;padding:0;
+  display:grid;place-items:center;border-radius:7px;
+  border:1.5px solid rgba(192,154,255,.8);
+  background:linear-gradient(145deg,#13214d,#050916);
+  color:#ffdb89;
+  box-shadow:0 2px 8px rgba(4,8,28,.58),inset 0 0 0 1px rgba(241,211,144,.36);
+  pointer-events:auto;
+  transition:opacity .22s,transform .22s;
+}
+#grid.wheel .back img,.shuffle-card img{width:78%;height:78%;object-fit:contain;pointer-events:none}
+.card-symbol{font-size:1rem;color:#ffdb89;pointer-events:none}
+#grid.wheel .back:disabled{opacity:.14;pointer-events:none}
+@keyframes wheel-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes wheel-spin-reverse{from{transform:rotate(360deg)}to{transform:rotate(0deg)}}
+
+@media(max-width:380px){
+  .mhk-emblem{width:66px;height:66px;margin-right:2px}
+  .mhk-coin{width:36px;height:36px;font-size:10.5px}
+}
+@media(prefers-reduced-motion:reduce){
+  .shuffle-card,.wheel-ring.outer,.wheel-ring.inner,.mhk-ring-outer,.mhk-ring-inner,.mhk-halo,.mhk-coin{animation:none}
+}

@@ -1,0 +1,4349 @@
+/* ---- 0 id="jyotishInstantLock" ---- */
+  /* ၁။ ဖိုင်စဖွင့်ချင်း ခေါင်းစဉ်ခလုတ်များ ကြီးရာကငယ်သွားခြင်းကို တားဆီးရန် */
+  .app-bar {
+    height: 50px !important;
+    min-height: 50px !important;
+    max-height: 50px !important;
+    padding: 8px 12px !important;
+    box-sizing: border-box !important;
+  }
+  .app-title {
+    font-size: 16px !important;
+    line-height: 1.2 !important;
+  }
+  .main-tabs {
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+    display: flex !important;
+    overflow-x: auto !important;
+    white-space: nowrap !important;
+  }
+  .m-tab {
+    height: 38px !important;
+    padding: 0 12px !important;
+    font-size: 13px !important;
+    line-height: 38px !important;
+    flex: 0 0 auto !important;
+  }
+
+  /* ၂။ ဖိုင်စဖွင့်ချင်း ဇာတာခွင် ငယ်ရာမှကြီးလာခြင်းကို တားဆီးရန် (ဖုန်း/Tablet အပြည့် ပုံသေ) */
+  .chart-wrap, #chartContainer, #kpChartContainer, .zoomable-chart-box, .zoomable-chart-stage {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: block !important;
+  }
+  .si-grid, .ei-grid, .chart-grid, #chartContainer svg, #kpChartContainer svg, .zoomable-chart-stage svg {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: min(94vw, 540px) !important;
+    min-height: min(94vw, 540px) !important;
+    max-height: min(94vw, 540px) !important;
+    box-sizing: border-box !important;
+  }
+  @media (orientation: landscape) {
+    .si-grid, .ei-grid, .chart-grid, #chartContainer svg, #kpChartContainer svg, .zoomable-chart-stage svg {
+      height: min(74vh, 520px) !important;
+      min-height: min(74vh, 520px) !important;
+      max-height: min(74vh, 520px) !important;
+    }
+  }
+
+  /* ၃။ ရာသီ၊ နဝင်း၊ ဘာဝ၊ ဝဂ္ဂ ခလုတ် ၄ ခုလုံး တစ်တန်းတည်း ပြန်ပေါ်စေရန် */
+  #pChart .sub-tabs, .sub-tabs {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+    width: 100% !important;
+  }
+  #pChart .s-tab, .s-tab {
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 9px 2px !important;
+    font-size: 0.80rem !important;
+    text-align: center !important;
+  }
+  #pChart .selector-bar, #bhavaSelectorBar, #othersSelectorBar {
+    display: none !important;
+  }
+  #pChart .selector-bar.open, #bhavaSelectorBar.open, #othersSelectorBar.open {
+    display: flex !important;
+  }
+
+/* ---- 1 id="jyotishZeroShiftStyle" ---- */
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+  .si-grid, .ei-grid, .chart-grid, #chartContainer svg, .zoomable-chart-stage svg {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 72vw !important;
+    min-height: 240px !important;
+    max-height: 340px !important;
+    aspect-ratio: auto !important;
+  }
+  @media (orientation: landscape) {
+    .si-grid, .ei-grid, .chart-grid, #chartContainer svg, .zoomable-chart-stage svg {
+      height: 54vh !important;
+      min-height: 220px !important;
+      max-height: 320px !important;
+    }
+  }
+
+/* ---- 2  ---- */
+  :root {
+    --j-blue: #0077e6;
+    --j-blue-dark: #0077e6;
+    --j-teal: #00897b;
+    --bg: #f1f3f6;
+    --card: #ffffff;
+    --strip-bg: #eef2f6;
+    --text: #222222;
+    --muted: #5f6368;
+    --border: #dcdde1;
+    --chart-line: #5b6875;
+    --soft-row: #fafbfc;
+    --accent: #0077e6;
+  }
+  [data-theme="dark"] {
+    --j-blue: #223033;
+    --j-blue-dark: #223033;
+    --j-teal: #26a69a;
+    --bg: #1b2628;
+    --card: #1b2628;
+    --strip-bg: #223033;
+    --text: #eceff1;
+    --muted: #9ca3af;
+    --border: #2f4145;
+    --chart-line: #455a64;
+    --soft-row: #223033;
+    --accent: #4db6ac;
+  }
+
+  * { box-sizing: border-box; font-family: 'Pyidaungsu', 'Myanmar Text', Roboto, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-size: 14.5px;
+
+  /* အပေါ်ဆုံး App Bar */
+  .app-bar {
+    background: var(--j-blue); color: #fff;
+    padding: 10px 14px; display: flex; justify-content: space-between; align-items: center;
+    position: sticky; top: 0; z-index: 300;
+  }
+  .app-bar-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .app-title { font-size: 1.08rem; font-weight: 700; margin: 0; white-space: nowrap; }
+  .app-bar-right { display: flex; align-items: center; gap: 10px; }
+  .icon-btn {
+    background: transparent; border: none; color: #fff; font-size: 1.15rem;
+    cursor: pointer; width: 34px; height: 34px; padding: 0; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .icon-btn:active { background: rgba(255,255,255,0.18); }
+
+  /* Jyotish App ပုံစံ လက်ဖြင့် ဘေးတိုက်ပွတ်ဆွဲနိုင်သော ခေါင်းစဉ် Tab Bar */
+  .main-tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    background: var(--j-blue);
+    position: sticky;
+    top: 54px; /* App bar အောက်တည့်တည့်တွင် ကပ်နေစေရန် */
+    z-index: 299;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+    padding: 0 6px;
+    touch-action: pan-x;
+    scrollbar-width: none;
+  }
+  .main-tabs::-webkit-scrollbar { display: none; }
+
+  .m-tab {
+    flex: 0 0 auto;
+    padding: 11px 16px;
+    background: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;
+    color: rgba(255, 255, 255, 0.72);
+    font-weight: 600;
+    font-size: 0.88rem;
+    cursor: pointer;
+    white-space: nowrap;
+    user-select: none;
+    touch-action: manipulation;
+  }
+  .m-tab.active {
+    color: #ffffff;
+border-bottom: 3px solid transparent;
+}
+
+
+  .info-strip {
+    background: var(--strip-bg); padding: 5px 10px; border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center; gap: 6px;
+  }
+  .info-text { font-size: 0.72rem; line-height: 1.32; color: var(--text); }
+  .info-text strong { font-size: 0.78rem; }
+  .mm-badge {
+    display: inline-block; margin-top: 2px; padding: 1px 6px; border-radius: 4px;
+    background: rgba(33, 140, 116, 0.14); color: var(--j-teal); font-weight: 700; font-size: 0.69rem;
+  }
+
+  .step-btns { display: flex; gap: 4px; align-items: center; flex-shrink: 0; }
+  .step-btn {
+    background: var(--j-blue); color: #fff; border: none;
+    border-radius: 4px; padding: 5px 9px; font-weight: bold; cursor: pointer; font-size: 0.82rem;
+    white-space: nowrap;
+  }
+  .step-btn.light { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 4px 7px; font-size: 0.74rem; white-space: nowrap; }
+
+  .container { max-width: 820px; margin: 0 auto; padding: 6px 8px 46px; }
+
+  .card {
+    background: var(--card); border-radius: 6px; border: 1px solid var(--border);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08); margin-bottom: 8px; overflow: hidden;
+  }
+  .sub-tabs {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border-bottom: 1px solid var(--border); background: var(--card);
+  }
+  .s-tab {
+    width: 100%; padding: 8px 4px; border: none; background: transparent;
+    border-bottom: 2.5px solid transparent; color: var(--muted);
+    font-weight: 700; font-size: 0.8rem; cursor: pointer; text-align: center;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .s-tab.active {
+    color: var(--j-teal); border-bottom-color: var(--j-teal);
+    background: rgba(33, 140, 116, 0.08);
+  }
+
+  .chart-header {
+    padding: 6px 10px; font-weight: 700; font-size: 0.84rem; color: var(--text);
+    display: flex; justify-content: space-between; align-items: center; gap: 6px;
+    min-height: 36px; border-bottom: 1px solid var(--border);
+  }
+  .style-pill {
+    font-size: 0.7rem; padding: 2px 8px; border-radius: 12px;
+    background: rgba(21, 85, 146, 0.12); color: var(--accent); border: 1px solid rgba(59, 130, 246, 0.3); font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .selector-bar {
+    display: none; padding: 5px 10px; background: var(--soft-row);
+    border-bottom: 1px solid var(--border); gap: 6px; align-items: center;
+    min-height: 38px;
+  }
+  .selector-bar.open { display: flex; }
+  .sym-btn-active {
+    background: var(--j-teal) !important; color: #fff !important;
+    border-color: var(--j-teal) !important; font-weight: 700 !important;
+  }
+  .sel-group { display: flex; align-items: center; gap: 6px; flex: 1; min-width: 145px; }
+  .sel-lbl { font-size: 0.76rem; font-weight: 700; color: var(--muted); white-space: nowrap; }
+  .j-select {
+    width: 100%; padding: 5px 8px; border-radius: 4px; border: 1px solid var(--border);
+    background: var(--card); color: var(--text); font-size: 0.78rem; font-weight: 600;
+  }
+
+  .chart-wrap { padding: 4px 10px 10px; }
+
+  .ei-board-box { width: 100%; max-width: 600px; margin: 0 auto; }
+  .ei-board-box svg { width: 100%; height: auto; display: block; }
+
+  .ni-diamond-box { display: flex; justify-content: center; align-items: center; width: 100%; }
+  .ni-diamond-box svg { width: 100%; max-width: 560px; height: auto; display: block; }
+
+  .si-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, minmax(92px, auto));
+    border: 1.5px solid var(--chart-line); background: var(--bg); width: 100%; max-width: 600px; margin: 0 auto; aspect-ratio: 1 / 1;
+  }
+  .si-cell {
+    border: 1px solid var(--chart-line); padding: 4px 3px; position: relative;
+    display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+    font-size: 0.84rem; line-height: 1.25; background: var(--card); overflow: hidden;
+  }
+  .si-cell-inner {
+    position: relative; z-index: 2;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    gap: 2px; width: 100%; height: 100%;
+    margin: auto;
+  }
+  .si-center {
+    grid-column: 2 / 4; grid-row: 2 / 4; border: 1px solid var(--chart-line);
+    background: var(--strip-bg); display: flex; flex-direction: column;
+    justify-content: center; align-items: center; text-align: center; padding: 8px; gap: 3px;
+  }
+
+  .p-tag { font-weight: 650; color: var(--text); white-space: nowrap; font-size: clamp(0.68rem, 2.15vw, 0.82rem); line-height: 1.2; max-width: 100%; overflow: visible; text-overflow: clip; letter-spacing: -0.02em; }
+  .p-lagna { color: #2563eb; font-weight: 750; }
+  .p-moon { color: #16a34a; font-weight: 750; }
+  .p-retro { color: #dc2626; }
+
+  .tbl-scroll { overflow-x: auto; overflow-y: auto; max-height: 440px; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+  table.j-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+  table.j-table th {
+    text-align: left; padding: 8px; border-bottom: 1px solid var(--border);
+    color: var(--text); font-weight: 700; background: var(--soft-row); white-space: nowrap; position: sticky; top: 0;
+  }
+  table.j-table td {
+    padding: 9px 9px; border-bottom: 1px solid var(--border); vertical-align: middle; white-space: nowrap;
+  }
+  table.j-table tr:hover { background: rgba(59, 130, 246, 0.07); }
+
+  /* Sticky first column for Strength tables so mobile users can swipe right/left on data columns */
+  #pStrength table.j-table th:first-child,
+  #pStrength table.j-table td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: var(--card);
+    border-right: 1px solid var(--border);
+    box-shadow: 2px 0 4px rgba(0,0,0,0.05);
+  }
+  #pStrength table.j-table th:first-child {
+    z-index: 3;
+    background: var(--soft-row);
+  }
+
+  .ashta-ctrl-box {
+    padding: 8px 10px; background: var(--soft-row); border-bottom: 1px solid var(--border);
+    display: flex; flex-direction: column; gap: 7px;
+  }
+  .ashta-ctrl-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  }
+  .ashta-ctrl-lbl {
+    font-size: 0.78rem; font-weight: 700; color: var(--text); white-space: nowrap; flex-shrink: 0;
+  }
+  .ashta-method-line {
+    font-size: 0.76rem; color: var(--muted); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .ashta-matrix-wrap {
+    padding: 4px 10px 10px; overflow-x: auto; -webkit-overflow-scrolling: touch;
+  }
+  table.ashta-matrix {
+    width: 100%; border-collapse: collapse; font-size: 0.76rem; min-width: 470px;
+  }
+  table.ashta-matrix th, table.ashta-matrix td {
+    padding: 5px 4px; text-align: center; border-bottom: 1px solid var(--border); white-space: nowrap;
+  }
+  table.ashta-matrix th:first-child, table.ashta-matrix td:first-child {
+    text-align: left; padding-left: 6px; font-weight: 700;
+  }
+  table.ashta-matrix th:last-child, table.ashta-matrix td:last-child {
+    font-weight: 700;
+  }
+  table.ashta-matrix tr.ashta-tot-row td {
+    font-weight: 800; color: var(--accent); background: rgba(21, 85, 146, 0.06); border-top: 1.5px solid var(--border);
+  }
+  .ashta-note-card {
+    margin: 8px 10px 10px; padding: 9px 11px; border: 1px solid var(--border);
+    border-radius: 6px; background: var(--soft-row); font-size: 0.76rem; line-height: 1.52; color: var(--text);
+  }
+
+  .badge-dig {
+    display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 0.7rem; font-weight: 700;
+    background: rgba(21, 85, 146, 0.12); color: var(--accent);
+  }
+
+  .dasha-current-summary {
+    margin: 8px 10px; padding: 10px 12px;
+    border: 1.5px solid var(--j-teal); border-left: 4px solid var(--j-blue);
+    border-radius: 7px; background: rgba(33, 140, 116, 0.10);
+    color: var(--text); line-height: 1.52;
+  }
+  [data-theme="dark"] .dasha-current-summary {
+    border-color: var(--j-teal); border-left-color: var(--accent);
+    background: rgba(38, 166, 154, 0.14);
+  }
+  .dasha-current-summary strong { color: var(--j-teal); }
+  [data-theme="dark"] .dasha-current-summary strong { color: #5eead4; }
+  .dasha-row { cursor: pointer; }
+  .dasha-row.is-current {
+    background: rgba(33, 140, 116, 0.13) !important;
+    outline: 1.5px solid var(--j-teal) !important;
+    outline-offset: -1.5px;
+    box-shadow: inset 4px 0 0 var(--j-teal);
+  }
+  [data-theme="dark"] .dasha-row.is-current {
+    background: rgba(38, 166, 154, 0.18) !important;
+    outline-color: #2dd4bf !important;
+  }
+  .dasha-row.is-current td:first-child { color: inherit !important; }
+  .dasha-now-tag {
+    display: inline-block; margin-left: 5px; padding: 1px 6px;
+    border-radius: 10px; background: var(--j-teal) !important; color: #fff !important;
+    font-size: .68rem; font-weight: 800; white-space: nowrap;
+  }
+  .dasha-row td:first-child { font-weight: 700; }
+  .dasha-row .dasha-arrow { display:inline-block; width:18px; color:var(--accent); font-weight:800; }
+  .dasha-row[data-depth="1"] td:first-child { padding-left: 8px; }
+  .dasha-row[data-depth="2"] td:first-child { padding-left: 22px; }
+  .dasha-row[data-depth="3"] td:first-child { padding-left: 36px; }
+  .dasha-row[data-depth="4"] td:first-child { padding-left: 50px; }
+  .dasha-row[data-depth="5"] td:first-child { padding-left: 64px; }
+  .bar-chart {
+    display: flex; align-items: flex-end; justify-content: space-around;
+    height: 155px; padding: 22px 10px 0; border-bottom: 1.5px solid var(--muted); margin: 8px 12px 4px;
+  }
+  .bar-col { display: flex; flex-direction: column; align-items: center; width: 11%; height: 100%; justify-content: flex-end; }
+  .bar-val { font-size: 0.68rem; margin-bottom: 3px; color: var(--text); font-weight: 700; white-space: nowrap; }
+  .bar-fill { width: 100%; background: var(--j-teal); border-radius: 3px 3px 0 0; min-height: 4px; transition: height 0.2s ease; }
+  .bar-lbls { display: flex; justify-content: space-around; padding: 4px 10px 10px; font-size: 0.72rem; font-weight: 600; }
+  .bar-lbls span { text-align: center; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .panch-item { padding: 9px 12px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .panch-left { flex: 1; min-width: 0; }
+  .panch-k { font-weight: 700; font-size: 0.82rem; color: var(--text); }
+  .panch-v { font-size: 0.82rem; color: var(--j-teal); margin-top: 2px; font-weight: 600; }
+  .panch-sub { font-size: 0.76rem; color: var(--muted); margin-top: 3px; line-height: 1.42; }
+  .panch-right { font-size: 0.78rem; font-weight: 600; color: var(--text); text-align: right; white-space: nowrap; flex-shrink: 0; }
+
+  .drawer-bg {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 990;
+  }
+  .drawer-bg.open { display: block; }
+  .drawer-panel {
+    width: min(76vw, 272px); max-width: 272px; height: 100dvh; background: var(--card);
+    overflow-y: auto; box-shadow: 4px 0 18px rgba(0,0,0,0.35);
+    transform: translateX(-100%); transition: transform 0.22s ease-out;
+  }
+  .drawer-bg.open .drawer-panel { transform: translateX(0); }
+  .drawer-hdr {
+    background: var(--j-blue);
+    color: #fff; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    border-bottom: 1px solid var(--j-blue-dark);
+  }
+  .drawer-hdr-title {
+    font-weight: 700; font-size: 0.9rem; line-height: 1.25;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .drawer-hdr-sub {
+    font-size: 0.72rem; opacity: 0.9; line-height: 1.25; display: block; margin-top: 2px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .drawer-close {
+    background: none; border: none; color: #fff; font-size: 1.15rem; cursor: pointer;
+    flex-shrink: 0; padding: 2px 6px; line-height: 1;
+  }
+  .drawer-sec-lbl {
+    padding: 7px 14px 4px; font-size: 0.7rem; font-weight: 700;
+    color: var(--muted); background: var(--soft-row); border-bottom: 1px solid var(--border);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .drawer-list button, .drawer-list a {
+    width: 100%; text-align: left; padding: 10px 14px; border: none;
+    border-bottom: 1px solid var(--border); background: var(--card); font-size: 0.8rem;
+    cursor: pointer; color: var(--text); display: flex; align-items: center; gap: 7px; text-decoration: none;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .drawer-list .d-ico { flex-shrink: 0; }
+  .drawer-list .d-txt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .drawer-list button:hover, .drawer-list button.active, .drawer-list a:hover {
+    background: rgba(59, 130, 246, 0.12); color: var(--accent); font-weight: 700;
+  }
+
+  .bottom-swipe-bar {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 250;
+    background: var(--card); border-top: 1px solid var(--border);
+    padding: 5px 12px; display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.72rem; color: var(--muted); touch-action: none;
+  }
+  .swipe-pill { width: auto; height: auto; border-radius: 12px; background: var(--muted); color: #fff; opacity: 0.78; margin: 0 auto; padding: 3px 9px; font-size: .66rem; font-weight: 700; white-space: nowrap; }
+
+  .modal-bg {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+    z-index: 1000; justify-content: center; align-items: center; padding: 14px;
+  }
+  .modal-bg.open { display: flex; }
+  .modal-box {
+    background: var(--card); color: var(--text); width: 100%; max-width: 430px; border-radius: 6px;
+    overflow: hidden; box-shadow: 0 8px 25px rgba(0,0,0,0.35); border: 1px solid var(--border);
+  }
+  .modal-hdr { background: var(--j-blue); color: #fff; padding: 11px 14px; font-weight: 700; font-size: 0.94rem; }
+  .modal-body { padding: 12px 14px; display: flex; flex-direction: column; gap: 9px; }
+  .f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .f-grp label { display: block; font-size: 0.74rem; font-weight: 700; color: var(--muted); margin-bottom: 3px; }
+  .f-grp input, .f-grp select {
+    width: 100%; padding: 6px 8px; border: 1px solid var(--border); border-radius: 4px;
+    font-size: 0.83rem; background: var(--bg); color: var(--text);
+  }
+  .modal-ftr { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--border); }
+  .m-btn {
+    padding: 11px; border: none; background: var(--card); color: var(--accent);
+    font-weight: 700; font-size: 0.88rem; cursor: pointer;
+  }
+  .m-btn:first-child { border-right: 1px solid var(--border); color: var(--muted); }
+
+  .jy-settings-wrap {
+    background: var(--card); border-radius: 6px; border: 1px solid var(--border);
+    overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+  .jy-set-hdr { display: none !important; }
+  .jy-settings-wrap { border-top: 0 !important; }
+  .jy-set-row {
+    padding: 9px 14px; border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    cursor: pointer; transition: background 0.15s;
+  }
+  .jy-set-row:hover { background: var(--soft-row); }
+  .jy-set-title { font-size: 0.88rem; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .jy-set-sub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .jy-toggle {
+    width: 38px; height: 21px; border-radius: 14px; background: #cbd5e1;
+    position: relative; flex-shrink: 0; transition: background 0.2s;
+  }
+  .jy-toggle.on { background: var(--j-teal); }
+  .jy-toggle::after {
+    content: ""; width: 17px; height: 17px; border-radius: 50%; background: #fff;
+    position: absolute; top: 2px; left: 2px; transition: transform 0.2s;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.25);
+  }
+  .jy-toggle.on::after { transform: translateX(17px); }
+
+  .mv-menu-box {
+    background: var(--card); color: var(--text); width: min(86vw, 320px);
+    border-radius: 6px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.38);
+    border: 1px solid var(--border);
+  }
+  .mv-menu-hdr {
+    padding: 10px 14px; font-size: 0.88rem; font-weight: 700;
+    color: var(--muted); border-bottom: 1px solid var(--border);
+    background: var(--card);
+  }
+  .mv-opt-row {
+    padding: 10px 14px; border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    cursor: pointer; font-size: 0.86rem; background: var(--card); transition: background 0.12s;
+  }
+  .mv-opt-row:last-child { border-bottom: none; }
+  .mv-opt-row:hover { background: var(--soft-row); }
+  .mv-chk-box {
+    width: 18px; height: 18px; border: 1.8px solid var(--muted); border-radius: 2px;
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    font-size: 0.78rem; font-weight: 800; color: #fff; background: transparent;
+  }
+  .mv-opt-row.selected .mv-chk-box {
+    background: var(--j-teal); border-color: var(--j-teal);
+  }
+
+  .picker-bg {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45);
+    z-index: 1200; justify-content: center; align-items: center; padding: 16px;
+  }
+  .picker-bg.open { display: flex; }
+  .picker-menu {
+    background: var(--card); color: var(--text); width: 100%; max-width: 340px;
+    max-height: 76vh; overflow-y: auto; border-radius: 4px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35); border: 1px solid var(--border);
+  }
+  .picker-opt {
+    padding: 12px 15px; border-bottom: 1px solid var(--border);
+    font-size: 0.86rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+  }
+  .picker-opt:last-child { border-bottom: none; }
+  .picker-opt:hover { background: var(--soft-row); }
+  .picker-opt.selected { font-weight: 700; color: var(--accent); }
+
+  .place-grid-3 { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; }
+  .dir-btn {
+    padding: 6px 11px; border: 1px solid var(--accent); border-radius: 4px;
+    background: var(--card); color: var(--accent); font-weight: 700; cursor: pointer;
+  }
+  .up-row { display: grid; grid-template-columns: 1fr 1.2fr; gap: 10px; align-items: center; }
+  .up-lbl { font-size: 0.82rem; font-weight: 700; color: var(--text); }
+
+  .saved-item {
+    border: 1px solid var(--border); border-radius: 5px; padding: 8px 10px;
+    margin-bottom: 6px; background: var(--soft-row);
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
+  }
+  .saved-item-title { font-weight: 700; font-size: 0.84rem; color: var(--text); }
+  .saved-item-meta { font-size: 0.72rem; color: var(--muted); margin-top: 2px; line-height: 1.35; }
+  .saved-actions { display: flex; flex-direction: column; gap: 4px; flex-shrink: 0; }
+  .mini-btn {
+    padding: 3px 7px; border-radius: 4px; border: 1px solid var(--border);
+    background: var(--card); color: var(--text); font-size: 0.72rem; font-weight: 700; cursor: pointer;
+    white-space: nowrap;
+  }
+  .mini-btn.primary { background: var(--j-blue); color: #fff; border-color: var(--j-blue); }
+  .mini-btn.danger { color: #dc2626; border-color: rgba(220,38,38,0.35); }
+
+  .place-results {
+    max-height: 140px; overflow-y: auto; margin-top: 5px;
+    border: 1px solid var(--border); border-radius: 4px; background: var(--card);
+  }
+  .place-opt-row {
+    padding: 6px 9px; border-bottom: 1px solid var(--border); font-size: 0.8rem;
+    cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+  }
+  .place-opt-row:last-child { border-bottom: none; }
+  .place-opt-row:hover { background: rgba(21,85,146,0.1); color: var(--accent); font-weight: 700; }
+
+  .chk-row { display: flex; align-items: flex-start; gap: 8px; font-size: 0.8rem; line-height: 1.4; cursor: pointer; }
+  .chk-row input { width: auto; margin-top: 3px; }
+  .note-box {
+    background: var(--soft-row); border: 1px solid var(--border); border-radius: 4px;
+    padding: 7px 9px; font-size: 0.74rem; line-height: 1.45; color: var(--muted);
+  }
+  .radio-opt-box {
+    border: 1px solid var(--border); border-radius: 6px; padding: 9px;
+    display: flex; align-items: flex-start; gap: 9px; cursor: pointer; font-size: 0.8rem; line-height: 1.42;
+  }
+  .radio-opt-box input { width: auto; margin-top: 3px; }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  @media (max-width: 760px) {
+    .app-bar { position: sticky; top: 0; z-index: 320; }
+    .main-tabs { position: sticky; top: 45px; z-index: 310; }
+    .bottom-swipe-bar { display: none !important; }
+    .drawer-bg.open { display: flex; align-items: stretch; padding: 0; }
+    .drawer-panel {
+      width: min(76vw, 272px); max-width: 272px;
+      height: 100dvh; max-height: 100dvh;
+      margin: 0; align-self: stretch;
+      border-right: 1px solid var(--border); border-radius: 0 14px 14px 0;
+      overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain;
+      box-shadow: 8px 0 26px rgba(0,0,0,.28);
+    }
+    .drawer-hdr { border-radius: 0 13px 0 0; }
+    .drawer-list button, .drawer-list a { padding-top: 11px; padding-bottom: 11px; }
+  }
+
+  #mainContainer { position: relative; overflow: hidden; touch-action: pan-y; }
+  #mainContainer > .panel { width: 100%; }
+
+  .dig-exalt { color: #ca8a04 !important; font-weight: 750; }
+  .dig-kasat { color: #2563eb !important; font-weight: 750; }
+  .dig-trigona { color: #ea580c !important; font-weight: 750; }
+  .dig-friend{ color: #16a34a !important; font-weight: 700; }
+  .dig-own   { color: #7c3aed !important; font-weight: 750; }
+  .dig-deb   { color: #111827 !important; font-weight: 750; }
+  .dig-enemy { color: #dc2626 !important; font-weight: 750; }
+  .dig-neut  { color: #64748b !important; font-weight: 650; }
+
+  [data-theme="dark"] .dig-exalt { color: #facc15 !important; }
+  [data-theme="dark"] .dig-kasat { color: #60a5fa !important; }
+  [data-theme="dark"] .dig-trigona { color: #fb923c !important; }
+  [data-theme="dark"] .dig-friend{ color: #4ade80 !important; }
+  [data-theme="dark"] .dig-own   { color: #a78bfa !important; }
+  [data-theme="dark"] .dig-deb   { color: #f3f4f6 !important; }
+  [data-theme="dark"] .dig-enemy { color: #f87171 !important; }
+  [data-theme="dark"] .dig-neut  { color: #94a3b8 !important; }
+
+  .badge-dig.dig-exalt { background: rgba(234, 179, 8, 0.18); border: 1px solid rgba(202, 138, 4, 0.42); }
+  .badge-dig.dig-kasat { background: rgba(37, 99, 235, 0.15); border: 1px solid rgba(37, 99, 235, 0.35); }
+  .badge-dig.dig-trigona { background: rgba(234, 88, 12, 0.15); border: 1px solid rgba(234, 88, 12, 0.35); }
+  .badge-dig.dig-friend{ background: rgba(22, 163, 74, 0.15); border: 1px solid rgba(22, 163, 74, 0.35); }
+  .badge-dig.dig-own   { background: rgba(124, 58, 237, 0.15); border: 1px solid rgba(124, 58, 237, 0.35); }
+  .badge-dig.dig-deb   { background: rgba(17, 24, 39, 0.16); border: 1px solid rgba(17, 24, 39, 0.4); }
+  .badge-dig.dig-enemy { background: rgba(220, 38, 38, 0.15); border: 1px solid rgba(220, 38, 38, 0.35); }
+  .badge-dig.dig-neut  { background: rgba(100, 116, 139, 0.15); border: 1px solid rgba(100, 116, 139, 0.32); }
+  [data-theme="dark"] .badge-dig.dig-deb { background: rgba(243, 244, 246, 0.16); border: 1px solid rgba(243, 244, 246, 0.45); }
+
+  .chart-zoom-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 6px; padding: 5px 10px; background: var(--soft-row);
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    font-size: 0.72rem;
+  }
+  .chart-zoom-viewport {
+    position: relative; overflow: hidden; touch-action: pan-x pan-y;
+    border-radius: 6px; background: var(--bg);
+  }
+  .chart-zoom-viewport.is-zoomed {
+    touch-action: none;
+  }
+  .chart-zoom-stage {
+    transform-origin: 0 0;
+    will-change: transform;
+    width: 100%;
+  }
+  .dig-legend-strip {
+    display: flex; flex-wrap: wrap; gap: 4px 5px; padding: 4px 10px;
+    background: var(--soft-row); border-bottom: 1px solid var(--border);
+    font-size: 0.68rem; align-items: center;
+  }
+  .dig-chip {
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    padding: 3px 7px; border-radius: 999px; line-height: 1.15;
+    background: var(--card); border: 1px solid var(--border);
+    white-space: nowrap; flex-shrink: 0; margin: 0;
+  }
+  .dig-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+  .dig-dot-deb { background: #111827; }
+  [data-theme="dark"] .dig-dot-deb { background: #f3f4f6; }
+
+  #mainContainer {
+    position: relative;
+    overflow: hidden;
+    touch-action: pan-y;
+  }
+  #mainContainer > .panel {
+    width: 100%;
+    will-change: transform, opacity;
+  }
+  /* Keep time/zone/step-arrow strip accessible and never obscured by swipe preview */
+  .info-strip {
+    position: relative;
+    z-index: 305;
+  }
+  .step-btns {
+    position: relative;
+    z-index: 306;
+  }
+  .tbl-scroll,
+  .ashta-matrix-wrap {
+    touch-action: pan-x pan-y;
+    overscroll-behavior-x: contain;
+  }
+  .zoomable-chart-box {
+    position: relative;
+    overflow: hidden;
+    touch-action: pan-y;
+    border-radius: 6px;
+    background: var(--bg);
+    cursor: grab;
+  }
+  .zoomable-chart-box.is-zoomed {
+    touch-action: none;
+    cursor: grabbing;
+  }
+  .zoomable-chart-stage {
+    transform-origin: 0 0;
+    will-change: transform;
+    width: 100%;
+  }
+  .sub-chart-zoom-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 4px 8px;
+    margin-bottom: 5px;
+    background: var(--soft-row);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    font-size: 0.7rem;
+  }
+/* နဖူးစည်း အပြာရောင် အကျယ်နှင့် နေရာအထားအသို */
+.app-bar {
+  background: #155592;
+  min-height: 50px;
+  padding: 8px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.app-bar-left { gap: 10px; }
+.app-title { font-size: 1.05rem; letter-spacing: 0.01em; }
+.app-bar-right { gap: 6px; }
+.app-bar .icon-btn {
+  background: transparent;
+  border: none;
+  width: 34px;
+  height: 34px;
+  font-size: 1.08rem;
+}
+
+/* ဇာတာခွင်အောက် အသေးစိတ်ဇယားများ အထက်အောက် ဂိတ်ကုန်ဖြန့်ရန်နှင့် အန်ဆွဲပုံစံ ဘေးတိုက်ပွတ်ဆွဲရန် */
+.tbl-scroll,
+.ashta-matrix-wrap {
+  max-height: none !important;
+  overflow-y: visible !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ဇယားအန်ဆွဲ ဘယ်ဘက်ပထမကော်လံ အသေထားပြီး ညာဘက်အသေးစိတ်များ ပွတ်ဆွဲကြည့်ရန် */
+#pChart table.j-table th:first-child,
+#pChart table.j-table td:first-child,
+#pStrength table.j-table th:first-child,
+#pStrength table.j-table td:first-child,
+#pKP table.j-table th:first-child,
+#pKP table.j-table td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: var(--card);
+  border-right: 1px solid var(--border);
+}
+#pChart table.j-table th:first-child,
+#pStrength table.j-table th:first-child,
+#pKP table.j-table th:first-child {
+  z-index: 3;
+  background: var(--soft-row);
+}
+
+/* Note သတိပေးစာများ ဖယ်ရှားရန် */
+.ashta-note-card {
+  display: none !important;
+}
+
+/* Jyotish App ပုံစံ အပြာရောင်နဖူးစည်း၊ ခလုတ်များနှင့် စာလုံးအနေအထား */
+.app-bar {
+  background: #155592 !important;
+  color: #ffffff !important;
+  padding: 8px 12px !important;
+  min-height: 52px !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.18) !important;
+}
+
+.app-bar-left {
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+  min-width: 0 !important;
+}
+
+.app-title {
+  font-size: 1.08rem !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+  letter-spacing: 0.01em !important;
+  margin: 0 !important;
+  color: #ffffff !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+.app-bar-right {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+.app-bar .icon-btn {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: #ffffff !important;
+  font-size: 1.06rem !important;
+  width: 36px !important;
+  height: 36px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.app-bar .icon-btn:hover,
+.app-bar .icon-btn:active {
+  background: rgba(255, 255, 255, 0.16) !important;
+}
+
+/* Main Tabs Bar အပြာရောင်ညှိချက် */
+.main-tabs {
+  background: #155592 !important;
+  border-bottom: 1px solid #0f3f6e !important;
+}
+
+/* ဂြိုဟ်အနေအထား အရောင်နှင့် စာလုံးအထူညှိချက် */
+.dig-exalt  { color: #ca8a04 !important; font-weight: 700 !important; }
+.dig-kasat  { color: #2563eb !important; font-weight: 700 !important; }
+.dig-deb    { color: #111827 !important; font-weight: 700 !important; }
+.dig-own    { color: #7c3aed !important; font-weight: 700 !important; }
+.dig-friend { color: #16a34a !important; font-weight: 700 !important; }
+.dig-enemy  { color: #dc2626 !important; font-weight: 700 !important; }
+.dig-neut   { color: #64748b !important; font-weight: 600 !important; }
+
+[data-theme="dark"] .dig-exalt  { color: #facc15 !important; }
+[data-theme="dark"] .dig-kasat  { color: #60a5fa !important; }
+[data-theme="dark"] .dig-deb    { color: #f3f4f6 !important; }
+[data-theme="dark"] .dig-own    { color: #a78bfa !important; }
+[data-theme="dark"] .dig-friend { color: #4ade80 !important; }
+[data-theme="dark"] .dig-enemy  { color: #f87171 !important; }
+[data-theme="dark"] .dig-neut { color: #94a3b8 !important; }
+
+/* နဖူးစည်း ၂ ရောင်စပ် ပျောက်စေပြီး Jyotish App အတိုင်း အပြာတစ်ရောင်တည်း ညှိခြင်း */
+.app-bar {
+  background: #155592 !important;
+  color: #ffffff !important;
+  padding: 8px 12px !important;
+  min-height: 52px !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.18) !important;
+}
+
+.app-bar-left {
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+  min-width: 0 !important;
+}
+
+.app-title {
+  font-size: 1.08rem !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+  letter-spacing: 0.01em !important;
+  margin: 0 !important;
+  color: #ffffff !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+.app-bar-right {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+.app-bar .icon-btn {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: #ffffff !important;
+  font-size: 1.06rem !important;
+  width: 36px !important;
+  height: 36px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.app-bar .icon-btn:hover,
+.app-bar .icon-btn:active {
+  background: rgba(255, 255, 255, 0.16) !important;
+}
+
+.main-tabs {
+  background: #155592 !important;
+  border-bottom: 1px solid #0f3f6e !important;
+}
+
+/* ဂြိုဟ်အနေအထား အရောင်နှင့် စာလုံးအထူညှိချက် */
+.dig-exalt  { color: #ca8a04 !important; font-weight: 700 !important; }
+.dig-kasat  { color: #2563eb !important; font-weight: 700 !important; }
+.dig-deb    { color: #111827 !important; font-weight: 700 !important; }
+.dig-own    { color: #7c3aed !important; font-weight: 700 !important; }
+.dig-friend { color: #16a34a !important; font-weight: 700 !important; }
+.dig-enemy  { color: #dc2626 !important; font-weight: 700 !important; }
+.dig-neut   { color: #64748b !important; font-weight: 600 !important; }
+
+[data-theme="dark"] .dig-exalt  { color: #facc15 !important; }
+[data-theme="dark"] .dig-kasat  { color: #60a5fa !important; }
+[data-theme="dark"] .dig-deb    { color: #f3f4f6 !important; }
+[data-theme="dark"] .dig-own    { color: #a78bfa !important; }
+[data-theme="dark"] .dig-friend { color: #4ade80 !important; }
+[data-theme="dark"] .dig-enemy  { color: #f87171 !important; }
+[data-theme="dark"] .dig-neut   { color: #94a3b8 !important; }
+
+  /* Jyotish App တစ်ရောင်တည်း အပြာနဖူးစီး နှင့် Tab ဘား */
+  .app-bar, .main-tabs {
+    background: #146c9e !important;
+    box-shadow: none !important;
+  }
+  .main-tabs {
+    border-bottom: 1px solid #0f567e !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+  }
+  .m-tab {
+    scroll-snap-align: start;
+    color: rgba(255, 255, 255, 0.82) !important;
+    border-bottom: 3px solid transparent !important;
+    padding: 9px 14px !important;
+  }
+  .m-tab.active {
+    color: #ffffff !important;
+    border-bottom: 3px solid #2dd4bf !important;
+    background: transparent !important;
+  }
+  .sub-tabs {
+    display: flex !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .sub-tabs::-webkit-scrollbar { display: none; }
+  .s-tab {
+    flex: 1 0 auto !important;
+    min-width: 82px;
+    padding: 9px 10px !important;
+  }
+
+  /* ဇာတာခွင် ဘယ်/ညာထောင့် အပြည့် */
+  .container {
+    max-width: 100% !important;
+    padding: 4px 0 46px !important;
+  }
+  .card {
+    border-radius: 0 !important;
+    border-left: none !important;
+    border-right: none !important;
+  }
+  .chart-wrap {
+    padding: 4px 0 8px !important;
+  }
+  .ei-board-box, .ni-diamond-box, .ni-diamond-box svg, .si-grid {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+
+  /* ဇယား (Table) ဘေးဆွဲကောင်းပြီး ပထမကော်လံ ငြိမ်နေစေရန် */
+  .tbl-scroll {
+    width: 100%;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  table.j-table th:first-child,
+  table.j-table td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 3;
+    background: var(--card);
+    border-right: 1px solid var(--border);
+  }
+  table.j-table th:first-child {
+    z-index: 4;
+    background: var(--soft-row);
+  }
+/* ၁။ ဇာတာခွင် (#chartContainer) ၏ အပေါ်ပိုင်း အမြင့်တစ်ခုလုံးကို အသေချန်ထားပေးခြင်း */
+#pChart > .card:first-child {
+  position: relative !important;
+}
+
+/* ရာသီ/နဝင်း နှိပ်ချိန် Dropdown ပျောက်သော်လည်း အမြင့်နေရာ မပျောက်စေရန် အသေသတ်မှတ်ခြင်း */
+#pChart .sub-tabs {
+  margin-bottom: 42px !important; /* Dropdown ၁ တန်းစာ နေရာလွတ် အမြဲချန်ထားခြင်း */
+}
+
+/* ဘာဝ နှင့် ဝဂ္ဂရွေးရန် Dropdown များကို ထိုချန်ထားသော နေရာလွတ်ထဲတွင်သာ အသေထည့်သွင်းခြင်း */
+#bhavaCtrlRow, #vargaCtrlRow, #pChart select {
+  position: relative !important;
+}
+#bhavaCtrlRow, #vargaCtrlRow, .varga-bar, .bhava-bar {
+  margin-top: -38px !important;
+  margin-bottom: 6px !important;
+  height: 32px !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+/* ၂။ စာသားနှင့် ခလုတ်တန်း ၂ ကြောင်းမဆင်းစေရန် အသေထိန်းခြင်း */
+#pChart .chart-header {
+  height: 34px !important;
+  min-height: 34px !important;
+  max-height: 34px !important;
+  overflow: hidden !important;
+  flex-wrap: nowrap !important;
+}
+#pChart .chart-header > span:first-child {
+  max-width: 115px !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+/* ၁။ ရာသီ / နဝင်း / ဘာဝ / ဝဂ္ဂ ပြောင်းတိုင်း ဇာတာခွင် အထက်အောက် လုံးဝမရွေ့စေရန် */
+#pChart .sub-tabs {
+  margin-bottom: 42px !important; /* selector-bar ၁ တန်းစာ အမြင့်ကို အမြဲချန်ထားခြင်း */
+}
+
+/* ဘာဝ နှင့် ဝဂ္ဂရွေးရန် (.selector-bar) ပေါ်လာချိန် ချန်ထားသော နေရာလွတ်ထဲ အတိအကျ ဝင်ထိုင်စေခြင်း */
+#pChart .selector-bar,
+#othersSelectorBar {
+  margin-top: -38px !important;
+  margin-bottom: 6px !important;
+  height: 34px !important;
+  min-height: 34px !important;
+  max-height: 34px !important;
+  display: flex !important;
+  align-items: center !important;
+  overflow: hidden !important;
+}
+
+/* ၂။ စာသားနှင့် ခလုတ်တန်း ၂ ကြောင်းမဆင်းစေရန် တစ်တန်းတည်း အသေထိန်းခြင်း */
+#pChart .chart-header {
+  height: 34px !important;
+  min-height: 34px !important;
+  max-height: 34px !important;
+  overflow: hidden !important;
+  flex-wrap: nowrap !important;
+}
+#pChart .chart-header > span:first-child {
+  max-width: 110px !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+/* ပြတ်တောက်နေသော CSS ကို ပြန်ပိတ်ပေးခြင်း */
+[data-theme="dark"] .dig-neut { color: #94a3b8 !important; }
+
+/* ဇာတာခွင် အရွယ်အစားကို ဖွင့်ဖွင့်ချင်း ကျဉ်းရာမှ ကျယ်လာခြင်း မရှိစေဘဲ ဖုန်း/Tablet အပြည့် ပုံသေ တန်းပေါ်စေရန် */
+.chart-wrap,
+#chartContainer,
+#kpChartContainer,
+.kp-chart-wrap,
+.zoomable-chart-box,
+.zoomable-chart-stage,
+.ei-board-box,
+.ni-diamond-box {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: block !important;
+  box-sizing: border-box !important;
+}
+
+/* ထောင်လိုက် (Portrait) - ဖုန်းနှင့် Tablet မျက်နှာပြင်အပြည့် ပုံသေ */
+.si-grid,
+.ei-grid,
+.chart-grid,
+#chartContainer svg,
+#kpChartContainer svg,
+.zoomable-chart-stage svg,
+.ei-board-box svg,
+.ni-diamond-box svg {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: min(94vw, 560px) !important;
+  min-height: min(94vw, 560px) !important;
+  max-height: min(94vw, 560px) !important;
+  aspect-ratio: auto !important;
+  margin: 0 auto !important;
+  box-sizing: border-box !important;
+}
+
+.si-grid,
+.ei-grid,
+.chart-grid {
+  display: grid !important;
+}
+
+#chartContainer svg,
+#kpChartContainer svg,
+.zoomable-chart-stage svg,
+.ei-board-box svg,
+.ni-diamond-box svg {
+  display: block !important;
+}
+
+/* အလျားလိုက် (Landscape) - ဖုန်းနှင့် Tablet မျက်နှာပြင်အပြည့် ပုံသေ */
+@media (orientation: landscape) {
+  .si-grid,
+  .ei-grid,
+  .chart-grid,
+  #chartContainer svg,
+  #kpChartContainer svg,
+  .zoomable-chart-stage svg,
+  .ei-board-box svg,
+  .ni-diamond-box svg {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: min(76vh, 540px) !important;
+    min-height: min(76vh, 540px) !important;
+    max-height: min(76vh, 540px) !important;
+    aspect-ratio: auto !important;
+  }
+}
+/* ၁။ စာသားများ ထပ်နေစေသော အဟောင်း CSS ကို ပြန်ဖျက်သိမ်းခြင်း */
+#pChart .sub-tabs {
+  margin-bottom: 0 !important;
+}
+#pChart .selector-bar,
+#bhavaSelectorBar,
+#othersSelectorBar {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  height: auto !important;
+  min-height: 38px !important;
+  max-height: none !important;
+  padding: 6px 10px !important;
+  overflow: visible !important;
+  flex-wrap: wrap !important;
+}
+#pChart .chart-header {
+  height: auto !important;
+  min-height: 36px !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+#pChart .chart-header > span:first-child {
+  max-width: none !important;
+  overflow: visible !important;
+}
+
+/* ၂။ Sub-Tabs အားလုံး (ရာသီ/နဝင်း/ဘာဝ/ဝဂ္ဂ နှင့် KP ခလုတ်များ) မပျောက်ဘဲ စာသားအပြည့်အစုံ ပေါ်စေရန် */
+.sub-tabs {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  scrollbar-width: none !important;
+  width: 100% !important;
+}
+.sub-tabs::-webkit-scrollbar {
+  display: none !important;
+}
+.sub-tabs .s-tab {
+  flex: 1 0 auto !important;
+  width: auto !important;
+  min-width: 24% !important;
+  padding: 9px 8px !important;
+  font-size: 0.78rem !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+}
+/* ၁။ Drawer ထိပ်ဆုံး နဖူးစီးတစ်ခုတည်းကိုသာ အပြာရောင်ထားပြီး အတွင်းခလုတ်များ မပြာစေရန် */
+.drawer-header, .drawer-top {
+  background: #146c9e !important;
+  min-height: 88px !important;
+}
+[id*="drawer" i] button,
+[id*="drawer" i] .drawer-item,
+.drawer-panel button {
+  background-color: transparent !important;
+  color: inherit !important;
+}
+[id*="drawer" i] button.active,
+.drawer-panel button.active {
+  background-color: rgba(20, 108, 158, 0.22) !important;
+}
+
+/* ၂။ နှစ်တစ်ရာပြက္ခဒိန် (#pCentury) အမှောင်မုဒ်တွင် မှိန်နေသော စာသားများ ကြည်လင်ပြတ်သားစွာ မြင်ရစေရန် */
+[data-theme="dark"] #pCentury div,
+[data-theme="dark"] #pCentury span,
+[data-theme="dark"] #pCentury p,
+[data-theme="dark"] #pCentury label {
+  color: #e2e8f0 !important;
+}
+[data-theme="dark"] #pCentury [style*="color:#1"],
+[data-theme="dark"] #pCentury [style*="color: #1"],
+[data-theme="dark"] #pCentury [style*="color:#0"],
+[data-theme="dark"] #pCentury [style*="color: #0"],
+[data-theme="dark"] #pCentury [style*="rgb(21"],
+[data-theme="dark"] #pCentury [style*="rgb(20"] {
+  color: #7dd3fc !important; /* အပြာနုရောင် တောက်တောက်ဖြင့် ပြသမည် */
+}
+
+/* ဂြိုဟ်သွားဇယားတွင် ရက်ကော်လံ အသေမကပ်စေရန် */
+table.j-table th:first-child,
+table.j-table td:first-child {
+  position: static !important;
+  left: auto !important;
+}
+/* =========================================================
+   Jyotish App ပုံစံ ထောင့်စွန်းဘောင်များနှင့် အလင်း/အမှောင် ညှိချက်
+   ========================================================= */
+
+/* ၁။ အလင်းမုဒ် (Light Mode) အရောင်များ */
+:root {
+  --j-blue: #146c9e;
+  --j-blue-dark: #0e527a;
+  --j-teal: #1b7a6e;
+  --bg: #eef2f5;
+  --card: #ffffff;
+  --strip-bg: #eef2f5;
+  --text: #1f2933;
+  --muted: #616e7c;
+  --border: #d9e2ec;
+  --chart-line: #52606d;
+  --soft-row: #f8fafc;
+  --accent: #146c9e;
+}
+
+/* ၂။ အမှောင်မုဒ် (Dark Mode) - ပုံ (၄၊ ၅၊ ၆) ထဲကအတိုင်း ကျောက်သင်ပုန်းရောင်ရင့် ညှိချက် */
+[data-theme="dark"],
+html.dark {
+  --j-blue: #223036;
+  --j-blue-dark: #182227;
+  --j-teal: #4db6ac;
+  --bg: #141d21;
+  --card: #1e292e;
+  --strip-bg: #141d21;
+  --text: #e4e7eb;
+  --muted: #9aa5b1;
+  --border: #2f3e46;
+  --chart-line: #52606d;
+  --soft-row: #243137;
+  --accent: #4db6ac;
+}
+
+/* ၃။ ထိပ်ဆုံး Header Bar နှင့် Main Tabs အရောင်တစ်သားတည်းဖြစ်စေရန် */
+.app-bar,
+#mainTabs,
+.main-tabs {
+  background-color: var(--j-blue) !important;
+  border-bottom: 1px solid var(--j-blue-dark) !important;
+}
+#mainTabs .m-tab.active,
+.main-tabs .m-tab.active {
+  color: #ffffff !important;
+  1340 | #mainTabs .m-tab.active,
+1341 | .main-tabs .m-tab.active {
+1342 |   color: #ffffff !important;
+1343 |   border-bottom: 3px solid transparent !important;
+1344 | }
+
+}
+
+/* ၄။ Card ထောင့်စွန်းဘောင်လေးများ လှပသပ်ရပ်စေရန် (Jyotish App Card Style) */
+.container {
+  max-width: 820px !important;
+  margin: 0 auto !important;
+  padding: 6px 8px 46px !important;
+  box-sizing: border-box !important;
+}
+
+.card {
+  background-color: var(--card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 6px !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.10) !important;
+  margin-bottom: 10px !important;
+  overflow: hidden !important;
+}
+
+/* ၅။ ဇာတာခွင် အတွင်းပိုင်း အကွက်ဘောင်များ သပ်ရပ်စေရန် */
+.chart-wrap {
+  padding: 6px 8px 10px !important;
+}
+.si-grid,
+.ei-grid,
+.chart-grid {
+  border: 1.5px solid var(--chart-line) !important;
+  border-radius: 2px !important;
+}
+
+/* ၆။ Sub-Tabs (Rashi, Navamsa, Bhava, Others) အရောင်နှင့် မျဉ်းလေး ညှိချက် */
+.sub-tabs {
+  background-color: var(--card) !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+.sub-tabs .s-tab {
+  color: var(--muted) !important;
+  border-bottom: 2.5px solid transparent !important;
+}
+.sub-tabs .s-tab.active {
+  color: var(--j-teal) !important;
+  border-bottom: 2.5px solid var(--j-teal) !important;
+  background: transparent !important;
+}
+
+/* ၇။ ဇယားကွက် (Tables) နှင့် စာသားအရောင်များ ညီညွတ်စေရန် */
+table.j-table th {
+  background-color: var(--card) !important;
+  color: var(--text) !important;
+  border-bottom: 1px solid var(--border) !important;
+  padding: 10px 8px !important;
+}
+table.j-table td {
+  color: var(--text) !important;
+  border-bottom: 1px solid var(--border) !important;
+  padding: 10px 8px !important;
+}
+
+/* ၈။ အမှောင်မုဒ်တွင် စာမျက်နှာအားလုံးရှိ စာသားများ ကြည်လင်ပြတ်သားစေရန် */
+[data-theme="dark"] .info-strip {
+  background-color: var(--strip-bg) !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+[data-theme="dark"] .j-select,
+[data-theme="dark"] input,
+[data-theme="dark"] select {
+  background-color: #243137 !important;
+  color: #e4e7eb !important;
+  border: 1px solid #3e4c59 !important;
+  border-radius: 4px !important;
+}
+
+<style id="bootHideStyle">body > *:not(#jyotishAppHome):not(script):not(style) { visibility: hidden; }}
+
+/* ---- 3  ---- */
+  #mainTabs {
+    display: flex !important;
+    width: 100% !important;
+    overflow-x: hidden !important;
+    padding: 0 2px !important;
+    box-sizing: border-box !important;
+  }
+  #mainTabs .m-tab {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    padding: 10px 1px !important;
+    font-size: 0.76rem !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    text-align: center !important;
+  }
+  #kpSubTabsBar {
+    display: none;
+    background: #005f73;
+    padding: 6px 8px;
+    gap: 6px;
+    position: sticky;
+    top: 48px;
+    z-index: 306;
+  }
+  html[data-theme="dark"] #kpSubTabsBar {
+    background: #162436;
+    border-bottom: 1px solid #2b3d54;
+  }
+  html[data-theme="dark"] #pMatch table,
+  html[data-theme="dark"] #pMatch th,
+  html[data-theme="dark"] #pMatch td,
+  html[data-theme="dark"] #pEphemeris table,
+  html[data-theme="dark"] #pEphemeris th,
+  html[data-theme="dark"] #pEphemeris td,
+  html[data-theme="dark"] #pCentury table,
+  html[data-theme="dark"] #pCentury th,
+  html[data-theme="dark"] #pCentury td,
+  html[data-theme="dark"] #pPayoga table,
+  html[data-theme="dark"] #pPayoga th,
+  html[data-theme="dark"] #pPayoga td {
+    background-color: #1b2636 !important;
+    color: #e8eef5 !important;
+    border-color: #2f4158 !important;
+  }
+  html[data-theme="dark"] #pMatch select,
+  html[data-theme="dark"] #pEphemeris input,
+  html[data-theme="dark"] #pEphemeris select,
+  html[data-theme="dark"] #pCentury input,
+  html[data-theme="dark"] #pCentury select,
+  html[data-theme="dark"] #pKP select,
+  html[data-theme="dark"] #ayanamsaModal .modal-box,
+  html[data-theme="dark"] #ayanamsaModal input {
+    background-color: #223044 !important;
+    color: #ffffff !important;
+    border-color: #3a4f6b !important;
+  }
+  body.standalone-mode #mainTabs,
+  body.standalone-mode .info-strip,
+  body.standalone-mode #mainInfoStrip {
+    display: none !important;
+  }
+  body.kp-mode #mainTabs {
+    display: none !important;
+  }
+  body.kp-mode .info-strip,
+  body.kp-mode #mainInfoStrip {
+    display: flex !important;
+  }
+  body.standalone-mode #mainTabs,
+  body.standalone-mode .info-strip,
+  body.standalone-mode #mainInfoStrip {
+    display: none !important;
+    height: 0 !important;
+    overflow: hidden !important;
+    visibility: hidden !important;
+  }
+  body.kp-mode #mainTabs {
+    display: none !important;
+  }
+  body.kp-mode .info-strip,
+  body.kp-mode #mainInfoStrip {
+    display: flex !important;
+    margin-top: 0 !important;
+  }
+  body.standalone-mode #mainContainer,
+  body.standalone-mode .container {
+    padding-top: 8px !important;
+    margin-top: 0 !important;
+  }
+  body.kp-mode #mainContainer,
+  body.kp-mode .container {
+    padding-top: 8px !important;
+    margin-top: 0 !important;
+  }
+  #pMahabote, #pCentury, #pMatch, #pEphemeris, #pSettings, #pKP, #pHorary {
+    margin-top: 0 !important;
+    padding-top: 4px !important;
+  }
+  #jy-pyg-overlay {
+    z-index: 10050 !important;
+  }
+  body.standalone-mode,
+  body.kp-mode {
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+  }
+  body.standalone-mode main,
+  body.standalone-mode #mainContainer,
+  body.standalone-mode .container,
+  body.kp-mode main,
+  body.kp-mode #mainContainer,
+  body.kp-mode .container {
+    padding-top: 4px !important;
+    margin-top: 0 !important;
+  }
+  body.kp-mode #kpSubTabsBar {
+    top: 48px !important;
+  }
+
+/* ---- 4  ---- */
+  .jm-app-dialog { background: #ffffff !important; color: #111111 !important; }
+  .jm-app-bar { background: #1565c0 !important; color: #ffffff !important; }
+  .jm-app-line-input { background: transparent !important; color: #111111 !important; border: none !important; border-bottom: 1.5px solid #757575 !important; border-radius: 0 !important; box-shadow: none !important; }
+  .jm-app-search { background: #ffffff !important; border-bottom: 1px solid #e0e0e0 !important; }
+  .jm-app-list { background: #f2f4f7 !important; }
+  .jm-app-footer { background: #ffffff !important; border-top: 1px solid #e0e0e0 !important; }
+  .jm-app-close-btn { background: #ffffff !important; border: 1px solid #1565c0 !important; color: #1565c0 !important; }
+  .jm-saved-card { background: #ffffff !important; color: #111111 !important; border: 1px solid #d8dee4 !important; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
+
+  html[data-theme="dark"] .jm-app-dialog { background: #1e292e !important; color: #eceff1 !important; }
+  html[data-theme="dark"] .jm-app-bar { background: #223036 !important; color: #ffffff !important; }
+  html[data-theme="dark"] .jm-app-line-input { background: transparent !important; color: #eceff1 !important; border-bottom: 1.5px solid #607d8b !important; }
+  html[data-theme="dark"] .jm-app-search { background: #1e292e !important; border-bottom: 1px solid #2f3e46 !important; }
+  html[data-theme="dark"] .jm-app-list { background: #141d21 !important; }
+  html[data-theme="dark"] .jm-app-footer { background: #1e292e !important; border-top: 1px solid #2f3e46 !important; }
+  html[data-theme="dark"] .jm-app-close-btn { background: transparent !important; border: 1px solid #4db6ac !important; color: #4db6ac !important; }
+  html[data-theme="dark"] .jm-saved-card { background: #1e292e !important; color: #eceff1 !important; border: 1px solid #2f3e46 !important; }
+
+/* ---- 5  ---- */
+  .jy-dd-pop {
+    position: fixed;
+    z-index: 99999;
+    max-height: 62vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    background: var(--card, #ffffff);
+    color: var(--text, #1e293b);
+    border: 1px solid rgba(100, 116, 139, 0.35);
+    border-radius: 4px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    min-width: 195px;
+    max-width: 72vw;
+  }
+  .jy-dd-item {
+    padding: 9px 12px;
+    font-size: 0.86rem;
+    line-height: 1.3;
+    border-bottom: 1px solid rgba(100, 116, 139, 0.2);
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .jy-dd-item:last-child { border-bottom: none; }
+  .jy-dd-item.active {
+    background: rgba(20, 108, 158, 0.16);
+    font-weight: 700;
+  }
+/* ၁။ နဖူးစည်းခေါင်းစဉ်ဘား နှင့် Tab ဘား တစ်ဆက်တည်း တစ်ရောင်တည်း ဖြစ်စေရန် */
+header, .topbar, .app-header, .hdr {
+  margin-bottom: 0 !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+  background-color: #146c9e !important;
+}
+.tabs, .nav-tabs, #mainTabs {
+  margin-top: 0 !important;
+  border-top: none !important;
+  background-color: #146c9e !important; /* အပေါ်နဖူးစည်းအရောင် (#146c9e) နှင့် တစ်သားတည်းညှိရန် */
+}
+
+/* ၂။ ဇာတာခွင် (#chartContainer) ဘေးမကပ်ဘဲ အလယ်တည့်တည့် ငြိမ်နေစေရန် */
+#chartContainer {
+  width: 100% !important;
+  max-width: 360px !important;
+  margin: 4px auto 6px auto !important;
+  display: block !important;
+  box-sizing: border-box !important;
+}
+.zoomable-chart-box {
+  width: 100% !important;
+  margin: 0 auto !important;
+  overflow: hidden !important;
+}
+.si-grid {
+  width: 100% !important;
+  margin: 0 auto !important;
+  box-sizing: border-box !important;
+}
+
+/* ၃။ ရာသီ / ဘာဝ / နဝင်း ခလုတ်များ ပြောင်းတိုင်း ဇာတာခွင် အထက်အောက် မခုန်စေရန် */
+#pChart > .card {
+  padding: 6px 8px !important;
+}
+#chartZoomStatus {
+  font-size: 11px !important;
+}
+
+/* ---- 6  ---- */
+  #jy-home-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    background: var(--bg, #f1f5f9);
+    overflow-y: auto;
+  }
+  #jy-home-overlay.open { display: block; }
+  .jy-home-top {
+    background: #146c9e;
+    color: #fff;
+    padding: 14px 12px 24px;
+    border-radius: 0 0 22px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+  }
+  .jy-home-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding: 0 10px 24px;
+    margin-top: -12px;
+  }
+  .jy-home-card {
+    background: var(--card, #ffffff);
+    color: var(--text, #1e293b);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    border-radius: 14px;
+    padding: 14px 6px;
+    text-align: center;
+    font-size: 0.72rem;
+    line-height: 1.3;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+    cursor: pointer;
+  }
+  .jy-home-ico {
+    font-size: 1.45rem;
+    margin-bottom: 6px;
+    color: #1e40af;
+  }
+  #jy-gy-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99995;
+    background: var(--bg, #f1f5f9);
+    color: var(--text, #1e293b);
+    overflow-y: auto;
+    padding-bottom: 24px;
+  }
+  #jy-gy-modal.open { display: block; }
+
+/* ---- 7  ---- */
+  #jy-gy-modal {
+    position: fixed !important;
+    top: 96px !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    height: auto !important;
+    z-index: 9990 !important;
+  }
+
+/* ---- 8  ---- */
+  #jy-compact-planet-pop {
+    position: fixed;
+    z-index: 2147483647;
+    width: 190px;
+    max-height: 46vh;
+    overflow-y: auto;
+    border-radius: 8px;
+    border: 1px solid rgba(148, 163, 184, 0.55);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.25);
+    font-size: 0.82rem;
+  }
+  .jy-cp-item {
+    padding: 7px 10px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .jy-cp-item:last-child {
+    border-bottom: none;
+  }
+
+/* ---- 9  ---- */
+  #jy-pyg-overlay{display:none;position:fixed;inset:0;z-index:2147483640;flex-direction:column;font-size:.86rem;line-height:1.45}
+  #jy-pyg-overlay.open{display:flex}
+  .jy-pyg-hdr{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:#146c9e;color:#fff;font-weight:600}
+  .jy-pyg-tabs{position:relative;display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid rgba(148,163,184,.35);touch-action:pan-y}
+  .jy-pyg-tab{padding:9px 4px;border:none;background:transparent;color:inherit;font-weight:500;font-size:.82rem;cursor:pointer;font-family:inherit;transition:color .2s ease}
+  .jy-pyg-tab.active{color:#146c9e;font-weight:600}
+  .jy-pyg-ind{position:absolute;bottom:0;left:0;width:33.3333%;height:2.5px;background:#146c9e;transition:transform .22s ease;pointer-events:none}
+  .jy-pyg-vp{flex:1;overflow:hidden;position:relative;touch-action:pan-y}
+  .jy-pyg-track{display:flex;width:300%;height:100%;transition:transform .24s ease;will-change:transform}
+  .jy-pyg-pane{width:33.3333%;height:100%;overflow-y:auto;padding:12px;box-sizing:border-box}
+  .jy-pyg-zoombar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px auto 4px;max-width:340px;font-size:.8rem}
+  .jy-pyg-zoombtns{display:flex;align-items:center;gap:5px}
+  .jy-pyg-zbtn{padding:4px 10px;border-radius:6px;border:1px solid rgba(148,163,184,.45);background:rgba(148,163,184,.12);color:inherit;font-family:inherit;font-size:.8rem;cursor:pointer;line-height:1.2}
+  .jy-pyg-zbtn.reset{background:#146c9e;color:#fff;border-color:#146c9e}
+  .jy-pyg-gridwrap{width:100%;overflow:auto;padding:6px 0;box-sizing:border-box;text-align:center}
+  .jy-pyg-grid{display:inline-grid;grid-template-columns:repeat(3,108px);grid-template-rows:repeat(3,108px);width:324px;height:324px;margin:4px auto;border:1.5px solid #475569;transform-origin:top center;text-align:left}
+  .jy-pyg-cell{width:108px;height:108px;box-sizing:border-box;border:.75px solid #475569;position:relative;overflow:hidden;font-size:.78rem}
+  .jy-pyg-num{display:inline-block;padding:1px 4px;border-radius:4px;font-weight:600;line-height:1.25}
+  .jy-pyg-num.hit{background:#146c9e;color:#fff;font-weight:700}
+  .jy-pyg-card{padding:11px 12px;margin-bottom:10px;border-radius:8px;border:1px solid rgba(148,163,184,.3)}
+  .jy-pyg-dmy{display:grid;grid-template-columns:72px 1fr 84px;gap:6px;margin-bottom:8px}
+  .jy-pyg-hms{display:grid;grid-template-columns:1fr 1fr 1fr 70px;gap:6px;margin-bottom:8px;align-items:center}
+  .jy-pyg-btn{padding:7px 8px;border-radius:6px;border:1px solid rgba(20,108,158,.35);background:rgba(20,108,158,.1);color:#146c9e;font-weight:500;font-size:.8rem;cursor:pointer;font-family:inherit;line-height:1.3}
+  .jy-pyg-btn.sub{border-color:rgba(100,116,139,.35);background:rgba(100,116,139,.1);color:inherit}
+  .jy-pyg-btn.accent{border-color:rgba(15,118,110,.35);background:rgba(15,118,110,.1);color:#0f766e}
+  .jy-pyg-badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:.74rem;font-weight:500}
+  .jy-pyg-badge.good{background:rgba(22,163,74,.14);color:#15803d}
+  .jy-pyg-badge.warn{background:rgba(217,119,6,.14);color:#b45309}
+  .jy-pyg-badge.bad{background:rgba(220,38,38,.14);color:#b91c1c}
+
+/* ---- 10 id="jyThemeMasterSync" ---- */
+  /* ၁။ HTML တစ်ဖိုင်လုံးရှိ ဇယားစာသားများ (ဂြိုဟ်/လဂ်၊ အံသာ လိတ္တာ၊ ဂြိုဟ်အား၊ KP) အလင်း/အမှောင် ရှင်းလင်းပြတ်သားစေရန် */
+  html[data-theme="dark"] table td,
+  html[data-theme="dark"] table th {
+    color: #e2e8f0 !important;
+  }
+  html[data-theme="light"] table td,
+  html[data-theme="light"] table th {
+    color: #1e293b !important;
+  }
+
+  /* ၂။ အမှောင်မုဒ် (html[data-theme="dark"]) : မြန်မာဒသာ နှင့် KP ဒသာ ၂ ခုလုံး */
+  html[data-theme="dark"] #jyMainDashaBox,
+  html[data-theme="dark"] #kpJyotishWrap {
+    background: #0f172a !important;
+    color: #e2e8f0 !important;
+    border-color: #334155 !important;
+  }
+  html[data-theme="dark"] #jyMainDashaBox div,
+  html[data-theme="dark"] #kpJyotishWrap div,
+  html[data-theme="dark"] #jyMainDashaBox span,
+  html[data-theme="dark"] #kpJyotishWrap span {
+    color: #e2e8f0 !important;
+  }
+  /* ယနေ့ လက်ရှိဒသာ (၅ ဆင့်) အစိမ်းရောင် ဘောက်စ် */
+  html[data-theme="dark"] #kpJyotishWrap > div:first-child {
+    background: #06281e !important;
+    border-color: #047857 !important;
+  }
+  html[data-theme="dark"] #kpJyotishWrap > div:first-child > div:first-child {
+    color: #34d399 !important;
+  }
+  /* ခေါင်းစဉ်ပိုင်း နောက်ခံ ဖျောက်ရန် */
+  html[data-theme="dark"] #jyMainDashaBox > div:first-child,
+  html[data-theme="dark"] #kpJyotishWrap > div:nth-child(2) {
+    background: transparent !important;
+    border: none !important;
+  }
+  /* ဇယား (Table) နှင့် မှတ်ချက် ဘောက်စ်များ */
+  html[data-theme="dark"] #jyMainDashaBox > div:not(:first-child),
+  html[data-theme="dark"] #kpJyotishWrap > div:not(:first-child):not(:nth-child(2)),
+  html[data-theme="dark"] #jyMainDashaBox table,
+  html[data-theme="dark"] #kpJyotishWrap table {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+  }
+  html[data-theme="dark"] #jyMainDashaBox thead tr,
+  html[data-theme="dark"] #kpJyotishWrap thead tr {
+    background: #0f172a !important;
+    color: #f8fafc !important;
+  }
+  html[data-theme="dark"] #jyMainDashaBox tbody tr,
+  html[data-theme="dark"] #kpJyotishWrap tbody tr {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+    border-bottom-color: #334155 !important;
+  }
+  /* လက်ရှိရောက်ဆဲ အစိမ်းရောင် အတန်း */
+  html[data-theme="dark"] #jyMainDashaBox tbody tr[style*="f0fdf4"],
+  html[data-theme="dark"] #jyMainDashaBox tbody tr[style*="240, 253, 244"],
+  html[data-theme="dark"] #kpJyotishWrap tbody tr[style*="f0fdf4"],
+  html[data-theme="dark"] #kpJyotishWrap tbody tr[style*="240, 253, 244"] {
+    background: #063729 !important;
+    color: #4ade80 !important;
+  }
+  html[data-theme="dark"] #jyMainDashaBox tbody tr[style*="f0fdf4"] td,
+  html[data-theme="dark"] #jyMainDashaBox tbody tr[style*="240, 253, 244"] td,
+  html[data-theme="dark"] #kpJyotishWrap tbody tr[style*="f0fdf4"] td,
+  html[data-theme="dark"] #kpJyotishWrap tbody tr[style*="240, 253, 244"] td {
+    color: #4ade80 !important;
+  }
+  html[data-theme="dark"] #jyMainDashaBox span[style*="dcfce7"],
+  html[data-theme="dark"] #kpJyotishWrap span[style*="dcfce7"],
+  html[data-theme="dark"] #jyMainDashaBox span[style*="220, 252, 231"],
+  html[data-theme="dark"] #kpJyotishWrap span[style*="220, 252, 231"] {
+    background: #065f46 !important;
+    color: #6ee7b7 !important;
+  }
+  html[data-theme="dark"] #jyMainDashaBox span[style*="e0f2fe"],
+  html[data-theme="dark"] #kpJyotishWrap span[style*="e0f2fe"],
+  html[data-theme="dark"] #jyMainDashaBox span[style*="224, 242, 254"],
+  html[data-theme="dark"] #kpJyotishWrap span[style*="224, 242, 254"] {
+    background: #1e3a5f !important;
+    color: #7dd3fc !important;
+  }
+
+  /* ၃။ အလင်းမုဒ် (html[data-theme="light"]) : မြန်မာဒသာ နှင့် KP ဒသာ ၂ ခုလုံး */
+  html[data-theme="light"] #jyMainDashaBox,
+  html[data-theme="light"] #kpJyotishWrap {
+    background: #f8fafc !important;
+    color: #1e293b !important;
+    border-color: #cbd5e1 !important;
+  }
+  html[data-theme="light"] #jyMainDashaBox div,
+  html[data-theme="light"] #kpJyotishWrap div {
+    color: #1e293b !important;
+  }
+  html[data-theme="light"] #kpJyotishWrap > div:first-child {
+    background: #f0fdf4 !important;
+    border-color: #86efac !important;
+  }
+  html[data-theme="light"] #kpJyotishWrap > div:first-child > div:first-child {
+    color: #0d9488 !important;
+  }
+  html[data-theme="light"] #jyMainDashaBox > div:first-child,
+  html[data-theme="light"] #kpJyotishWrap > div:nth-child(2) {
+    background: transparent !important;
+    border: none !important;
+  }
+  html[data-theme="light"] #jyMainDashaBox > div:not(:first-child),
+  html[data-theme="light"] #kpJyotishWrap > div:not(:first-child):not(:nth-child(2)),
+  html[data-theme="light"] #jyMainDashaBox table,
+  html[data-theme="light"] #kpJyotishWrap table {
+    background: #ffffff !important;
+    border-color: #cbd5e1 !important;
+  }
+  html[data-theme="light"] #jyMainDashaBox thead tr,
+  html[data-theme="light"] #kpJyotishWrap thead tr {
+    background: #f1f5f9 !important;
+    color: #0f172a !important;
+  }
+  html[data-theme="light"] #jyMainDashaBox tbody tr,
+  html[data-theme="light"] #kpJyotishWrap tbody tr {
+    background: #ffffff !important;
+    color: #1e293b !important;
+    border-bottom-color: #e2e8f0 !important;
+  }
+  html[data-theme="light"] #jyMainDashaBox tbody tr[style*="f0fdf4"],
+  html[data-theme="light"] #jyMainDashaBox tbody tr[style*="240, 253, 244"],
+  html[data-theme="light"] #kpJyotishWrap tbody tr[style*="f0fdf4"],
+  html[data-theme="light"] #kpJyotishWrap tbody tr[style*="240, 253, 244"] {
+    background: #f0fdf4 !important;
+    color: #15803d !important;
+  }
+  html[data-theme="light"] #jyMainDashaBox tbody tr[style*="f0fdf4"] td,
+  html[data-theme="light"] #jyMainDashaBox tbody tr[style*="240, 253, 244"] td,
+  html[data-theme="light"] #kpJyotishWrap tbody tr[style*="f0fdf4"] td,
+  html[data-theme="light"] #kpJyotishWrap tbody tr[style*="240, 253, 244"] td {
+    color: #15803d !important;
+  }
+
+/* ---- 11 id="jyAppProLayoutCss" ---- */
+  /* ၁။ အပေါ်ပိုင်း နေရာယူလွန်းသော စာတန်းများကို Jyotish App ကဲ့သို့ ကျစ်လျစ်စေခြင်း */
+  header, .topbar { padding: 4px 8px !important; min-height: 40px !important; }
+  .main-tabs { padding: 2px 4px !important; }
+  .main-tabs button { padding: 6px 10px !important; font-size: 13px !important; }
+  .sub-tabs button { padding: 6px 8px !important; font-size: 12.5px !important; }
+  #chartMeta, .meta-bar, .astro-banner {
+    font-size: 11px !important;
+    line-height: 1.3 !important;
+    padding: 4px 8px !important;
+    margin: 2px 0 !important;
+  }
+
+  /* ၂။ ဇာတာခွင် (Chart) ကို ဖုန်းမျက်နှာပြင် ဘယ်ညာ အပြည့်ချဲ့ခြင်း */
+  #chartContainer, #kpChartBox, .chart-wrap, .chart-box {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: 2px !important;
+    padding-right: 2px !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    box-sizing: border-box !important;
+  }
+  #chartContainer svg, #kpChartBox svg {
+    width: 100% !important;
+    height: auto !important;
+    max-height: 78vh !important;
+    display: block !important;
+  }
+
+  /* ၃။ ဇယား (Table) များ အသုံးပြုလျှင် ဖုန်းမျက်နှာပြင် အလျားအပြည့် ထွက်စေခြင်း */
+  .tbl-scroll, .table-wrap, #secPlanets, #secDasha, #secStrength, #secAshtaka, #secKP {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: 2px !important;
+    padding-right: 2px !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    box-sizing: border-box !important;
+  }
+  table {
+    width: 100% !important;
+    min-width: 100% !important;
+  }
+  table th, table td {
+    padding: 6px 5px !important;
+    font-size: 12px !important;
+  }
+
+  /* ၄။ ဂြိုဟ်အမည်နှင့် ဂြိုဟ်သစ် ၃ လုံး ထိန်းချုပ်ခလုတ်ဘား */
+  #jyQuickCtrlBar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 5px 8px;
+    margin: 4px 2px;
+    border-radius: 6px;
+    background: rgba(148, 163, 184, 0.12);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    flex-wrap: wrap;
+    font-size: 11.5px;
+  }
+  .jy-ctrl-grp { display: flex; align-items: center; gap: 4px; }
+  .jy-cbtn {
+    padding: 3px 8px;
+    border-radius: 4px;
+    border: 1px solid rgba(148, 163, 184, 0.4);
+    background: transparent;
+    color: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .jy-cbtn.active {
+    background: #0f5298 !important;
+    color: #ffffff !important;
+    border-color: #0f5298 !important;
+  }
+
+/* ---- 12 id="jyAppProLayoutCss" ---- */
+  /* ၁။ အပေါ်ဆုံး Header နှင့် တက်ဘ်များကို Jyotish App (ပုံ ၃) ကဲ့သို့ ကျစ်လျစ်စေခြင်း */
+  header, .topbar { padding: 2px 8px !important; min-height: 34px !important; }
+  .main-tabs, .sub-tabs { padding: 0 !important; margin: 0 !important; min-height: 26px !important; }
+  .main-tabs button, .sub-tabs button { padding: 3px 7px !important; font-size: 11px !important; min-height: 26px !important; }
+  #chartMeta, .meta-bar { font-size: 9.5px !important; line-height: 1.15 !important; padding: 2px 8px !important; margin: 0 !important; }
+
+  /* ၂။ ဇာတာခွင် အပေါ်က ခလုတ်နှင့် စာတန်းများကို အပေါ်သို့တင်ပြီး အကျစ်လျစ်ဆုံး ချုံ့ပေးခြင်း */
+  main, .container, #secChart, #secKP, #secChart .card, #secKP .card {
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    border-radius: 0 !important;
+    border-left: none !important;
+    border-right: none !important;
+  }
+  #secChart button, #secChart select, #secKP button, #secKP select {
+    padding: 1px 5px !important;
+    font-size: 9.5px !important;
+    min-height: 19px !important;
+    height: 19px !important;
+    line-height: 1 !important;
+  }
+  #secChart .card > div, #secKP .card > div {
+    margin-top: 1px !important;
+    margin-bottom: 1px !important;
+    padding-top: 1px !important;
+    padding-bottom: 1px !important;
+    font-size: 10px !important;
+    line-height: 1.15 !important;
+  }
+  .dig-legend {
+    font-size: 9px !important;
+    line-height: 1.1 !important;
+    gap: 1px 5px !important;
+    margin: 1px 8px !important;
+    padding: 0 !important;
+  }
+  .dig-dot { width: 6px !important; height: 6px !important; }
+
+  /* ၃။ ရာသီ၊ ဘာဝ၊ နဝင်း ပြောင်းကြည့်ချိန်တွင် ဇာတာခွင် နိမ့်/မြင့် မဖြစ်စေရန် အပိုစာသားဘောက်စ် ဖျောက်ထားခြင်း */
+  #bhavaSubInfo, .bhava-note, #secChart .note, #secChart small {
+    display: none !important;
+  }
+
+  /* ၄။ ဇာတာခွင်ကို Jyotish App (ပုံ ၃) ကဲ့သို့ အလယ်တည့်တည့်ထားပြီး ဘယ်/ညာ ဘောင် နည်းနည်းဟပေးခြင်း */
+  #chartContainer, #kpChartBox {
+    display: block !important;
+    width: calc(100% - 24px) !important;
+    max-width: calc(100% - 24px) !important;
+    padding: 0 !important;
+    margin: 4px 12px !important;
+    box-sizing: border-box !important;
+  }
+  #chartContainer svg, #kpChartBox svg {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    display: block !important;
+    margin: 0 auto !important;
+  }
+
+  /* ၅။ ဇယား (Table) များ ဘယ်ညာ အပြည့်ထွက်စေခြင်း */
+  .tbl-scroll, .table-wrap { width: 100% !important; max-width: 100% !important; padding: 0 4px !important; margin: 0 !important; }
+  table { width: 100% !important; min-width: 100% !important; }
+  table th, table td { padding: 5px 4px !important; font-size: 11.5px !important; }
+
+  /* ၆။ EN / မြန်မာ / ၁၂၃ နှင့် ဂြိုဟ်သစ် ၃ လုံး ခလုတ်ဘား ကျစ်လျစ်စေခြင်း */
+  #jyQuickCtrlBar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    padding: 1px 12px !important;
+    margin: 1px 0 !important;
+    background: transparent !important;
+    border: none !important;
+  }
+  .jy-cbtn {
+    padding: 1px 6px !important;
+    border-radius: 3px;
+    border: 1px solid rgba(148, 163, 184, 0.45);
+    background: transparent;
+    color: inherit;
+    font-size: 9.5px !important;
+    font-weight: 700;
+    cursor: pointer;
+    min-height: 18px !important;
+    height: 18px !important;
+    line-height: 1 !important;
+  }
+  .jy-cbtn.active { background: #0f5298 !important; color: #fff !important; border-color: #0f5298 !important; }
+
+/* ---- 13 id="jyAppProLayoutCss" ---- */
+  header, .topbar { padding: 2px 6px !important; min-height: 36px !important; }
+  .main-tabs, .sub-tabs { padding: 0 !important; margin: 0 !important; }
+  .main-tabs button, .sub-tabs button { padding: 4px 7px !important; font-size: 11.5px !important; min-height: 28px !important; }
+  #chartMeta, .meta-bar { font-size: 10px !important; line-height: 1.2 !important; padding: 2px 6px !important; margin: 0 !important; }
+  main, .container, #secChart, #secKP, #secChart .card, #secKP .card {
+    padding: 2px 0 !important; margin: 0 !important; width: 100% !important; max-width: 100% !important; border-radius: 0 !important;
+  }
+  #secChart button, #secChart select, #secKP button, #secKP select {
+    padding: 2px 6px !important; font-size: 10.5px !important; min-height: 22px !important; height: 22px !important;
+  }
+  .dig-legend { font-size: 9.5px !important; line-height: 1.15 !important; gap: 2px 6px !important; margin: 2px 4px !important; padding: 0 !important; }
+  .dig-dot { width: 7px !important; height: 7px !important; }
+  #secKP .card > div:first-child, #secKP label, #secKP p, #secKP small {
+    font-size: 10px !important; line-height: 1.2 !important; margin: 1px 4px !important; padding: 0 !important;
+  }
+  #kpChartBox, #kpChartBox > div, #chartContainer {
+    display: block !important; width: 100% !important; max-width: 100% !important; padding: 0 !important; margin: 2px 0 !important;
+  }
+  #chartContainer svg, #kpChartBox svg {
+    width: 100% !important; max-width: 100% !important; height: auto !important; display: block !important;
+  }
+  .tbl-scroll, .table-wrap { width: 100% !important; max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+  table { width: 100% !important; min-width: 100% !important; }
+  table th, table td { padding: 5px 4px !important; font-size: 11.5px !important; }
+  #jyQuickCtrlBar {
+    display: flex; align-items: center; justify-content: space-between; gap: 4px;
+    padding: 2px 4px !important; margin: 2px 0 !important;
+    background: rgba(148, 163, 184, 0.1); border-top: 1px solid rgba(148, 163, 184, 0.2); border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+  }
+  .jy-cbtn {
+    padding: 1px 6px !important; border-radius: 3px; border: 1px solid rgba(148, 163, 184, 0.45);
+    background: transparent; color: inherit; font-size: 10.5px !important; font-weight: 700; cursor: pointer; min-height: 20px !important; height: 20px !important;
+  }
+  .jy-cbtn.active { background: #0f5298 !important; color: #fff !important; border-color: #0f5298 !important; }
+
+/* ---- 14 id="jyAppProLayoutCss" ---- */
+  /* ၁။ အပေါ်ဘားနှင့် တက်ဘ်များကို Jyotish App (ပုံပါအတိုင်း) ဖောင့်အရွယ်အစား ချိန်ညှိခြင်း */
+  header, .topbar { padding: 4px 10px !important; min-height: 42px !important; }
+  .main-tabs, .sub-tabs { padding: 0 !important; margin: 0 !important; }
+  .main-tabs button { padding: 6px 10px !important; font-size: 14px !important; font-weight: 600 !important; }
+  .sub-tabs button { padding: 6px 10px !important; font-size: 13.5px !important; font-weight: 600 !important; }
+  #chartMeta, .meta-bar { font-size: 12.5px !important; line-height: 1.4 !important; padding: 4px 10px !important; margin: 0 !important; }
+
+  /* ၂။ ဇာတာခွင် အပေါ်က ခလုတ်နှင့် စာတန်းများကို ဖတ်ရလွယ်ကူသော ဖောင့်အရွယ်အစား ထားခြင်း */
+  main, .container, #secChart, #secKP, #secChart .card, #secKP .card {
+    padding: 4px 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    border-radius: 0 !important;
+    border-left: none !important;
+    border-right: none !important;
+  }
+  #secChart button, #secChart select, #secKP button, #secKP select {
+    padding: 3px 8px !important;
+    font-size: 12px !important;
+    min-height: 26px !important;
+    height: auto !important;
+  }
+  #secChart .card > div, #secKP .card > div {
+    margin-top: 2px !important;
+    margin-bottom: 2px !important;
+    font-size: 12.5px !important;
+    line-height: 1.35 !important;
+  }
+  .dig-legend {
+    font-size: 11.5px !important;
+    line-height: 1.3 !important;
+    gap: 4px 8px !important;
+    margin: 4px 12px !important;
+    padding: 0 !important;
+  }
+  .dig-dot { width: 8px !important; height: 8px !important; }
+
+  /* ၃။ ရာသီ၊ ဘာဝ၊ နဝင်း ပြောင်းကြည့်ချိန်တွင် ဇာတာခွင် နိမ့်/မြင့် မဖြစ်စေရန် အပိုစာသားဘောက်စ် ဖျောက်ထားခြင်း */
+  #bhavaSubInfo, .bhava-note, #secChart .note, #secChart small {
+    display: none !important;
+  }
+
+  /* ၄။ ဇာတာခွင် အလယ်တည့်တည့်ထားပြီး ဘယ်/ညာ ဘောင် နည်းနည်းဟပေးခြင်း (ဇာတာခွင်ထဲက ဂြိုဟ်ဖောင့်ကို လုံးဝမပြင်ပါ) */
+  #chartContainer, #kpChartBox {
+    display: block !important;
+    width: calc(100% - 24px) !important;
+    max-width: calc(100% - 24px) !important;
+    padding: 0 !important;
+    margin: 6px 12px !important;
+    box-sizing: border-box !important;
+  }
+  #chartContainer svg, #kpChartBox svg {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    display: block !important;
+    margin: 0 auto !important;
+  }
+
+  /* ၅။ ဇယား (Table) များ ဖောင့်အရွယ်အစား ကြီးပြီး ရှင်းလင်းစေခြင်း */
+  .tbl-scroll, .table-wrap { width: 100% !important; max-width: 100% !important; padding: 0 6px !important; margin: 0 !important; }
+  table { width: 100% !important; min-width: 100% !important; }
+  table th { padding: 8px 6px !important; font-size: 13px !important; font-weight: 700 !important; }
+  table td { padding: 7px 6px !important; font-size: 13px !important; }
+
+  /* ၆။ EN / မြန်မာ / ၁၂၃ နှင့် ဂြိုဟ်သစ် ၃ လုံး ခလုတ်ဘား */
+  #jyQuickCtrlBar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 3px 12px !important;
+    margin: 3px 0 !important;
+    background: transparent !important;
+    border: none !important;
+  }
+  .jy-cbtn {
+    padding: 3px 8px !important;
+    border-radius: 4px;
+    border: 1px solid rgba(148, 163, 184, 0.45);
+    background: transparent;
+    color: inherit;
+    font-size: 11.5px !important;
+    font-weight: 700;
+    cursor: pointer;
+    min-height: 24px !important;
+    height: auto !important;
+  }
+  .jy-cbtn.active { background: #0f5298 !important; color: #fff !important; border-color: #0f5298 !important; }
+
+/* ---- 15 id="jyExactDrawerProCss" ---- */
+  #drawerBg { background: transparent !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  body.jy-drawer-locked { overflow: hidden !important; }
+  #drawerPanel { display: flex !important; flex-direction: column !important; height: 100dvh !important; max-height: 100vh !important; overflow: hidden !important; box-shadow: 4px 0 18px rgba(0,0,0,0.28) !important; }
+  #drawerPanel .drawer-hdr { flex-shrink: 0 !important; padding: 12px 10px !important; align-items: flex-start !important; }
+  #drawerPanel .drawer-list { flex: 1 1 auto !important; min-height: 0 !important; overflow-y: auto !important; overflow-x: hidden !important; -webkit-overflow-scrolling: touch !important; overscroll-behavior: contain !important; touch-action: pan-y !important; padding-bottom: 28px !important; }
+  .jy-prof-wrap { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
+  .jy-prof-avatar { width: 48px; height: 48px; border-radius: 50%; background: rgba(255,255,255,0.2); border: 1.5px solid rgba(255,255,255,0.65); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #fff; overflow: hidden; cursor: pointer; }
+  .jy-prof-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .jy-prof-info { min-width: 0; flex: 1; color: #fff; }
+  .jy-prof-name { font-size: 13.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 2px; }
+  .jy-prof-line { font-size: 11px; opacity: 0.92; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.35; }
+  .jy-prof-edit-btn { margin-top: 5px; padding: 3px 8px; font-size: 10.5px; font-weight: 700; border-radius: 4px; border: 1px solid rgba(255,255,255,0.65); background: rgba(255,255,255,0.16); color: #fff; cursor: pointer; }
+  .jy-prof-form { width: 100%; display: flex; flex-direction: column; gap: 5px; }
+  .jy-prof-inp { width: 100%; padding: 4px 7px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.5); background: rgba(15,23,42,0.65); color: #fff; font-size: 11.5px; box-sizing: border-box; }
+  .jy-prof-actions { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 3px; }
+  .jy-photo-btn { padding: 4px 8px; border-radius: 4px; background: #0284c7; color: #fff; font-size: 11px; font-weight: 700; cursor: pointer; border: none; }
+
+/* ---- 16 id="jyotishFinalCleanStyle" ---- */
+  /* ၁။ ဘေးဘက် အနားသတ် သုည (0px) ဖြင့် ထောင်လိုက်/အလျားလိုက် ဘယ်ညာထောင့်ပြည့် ဖြစ်စေရန် */
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100vw !important;
+    max-width: 100vw !important;
+    overflow-x: hidden !important;
+  }
+
+  main, .container, .content, .tab-pane, #pChart, #kpChart, .card {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    border-radius: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  .card > div:not(.chart-wrap):not(#chartContainer):not(.zoomable-chart-box):not(.tbl-wrap):not(.s-tabs):not(.sub-tabs) {
+    padding-left: 6px !important;
+    padding-right: 6px !important;
+  }
+
+  .s-tabs, .sub-tabs, .chart-tabs, .sub-chart-zoom-bar {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    box-sizing: border-box !important;
+  }
+  .modal-bg {
+    overscroll-behavior: none !important;
+    touch-action: none !important;
+  }
+  .modal-box {
+    overscroll-behavior: contain !important;
+    touch-action: pan-y !important;
+  }
+
+  /* ၂။ ဇာတာခွင် (ပင်မ + အဋ္ဌဝဂ္ဂ + KP + ယုဂ်များ) ဘယ်ညာထောင့်ပြည့် ဖြစ်စေရန် */
+  .chart-wrap, #chartContainer, #kpChartContainer, .kp-chart-wrap,
+  .zoomable-chart-box, .zoomable-chart-stage,
+  #chartContainer svg, .zoomable-chart-stage svg,
+  .card div:has(> .zoomable-chart-box),
+  .card div:has(> .si-grid),
+  .card div:has(> svg) {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    border-left: none !important;
+    border-right: none !important;
+    display: block !important;
+    box-sizing: border-box !important;
+  }
+
+  .si-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+    grid-template-rows: repeat(4, 1fr) !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+  }
+  .si-cell, .si-center {
+    width: 100% !important;
+    height: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* ၃။ စာမျက်နှာအသစ် / Popup / Drawer ပွင့်ချိန် နောက်ခံပင်မစကရင် လုံးဝမရွေ့စေရန် */
+  html.jy-bg-frozen, body.jy-bg-frozen {
+    overflow: hidden !important;
+    position: fixed !important;
+    width: 100% !important;
+    height: 100% !important;
+    touch-action: none !important;
+    overscroll-behavior: none !important;
+  }
+
+/* ---- 17 id="jyotishMasterCleanStyle" ---- */
+  /* ၁။ ထိပ်ဆုံး App Bar ခလုတ်များ ညီညာစေရန် */
+  .app-bar-right {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+  }
+  .app-bar .icon-btn {
+    width: 34px !important;
+    height: 34px !important;
+    font-size: 1.05rem !important;
+  }
+
+  /* ၂။ မလိုအပ်သော Zoom ခလုတ်တန်း အပိုများ ဖယ်ရှားခြင်း */
+  .sub-chart-zoom-bar,
+  #chartZoomBar,
+  [class*="zoom-bar"] {
+    display: none !important;
+  }
+
+  /* ၃။ ပင်မ ဇာတာခွင် (#pChart) တွင် ဘာဝ/ဝဂ္ဂ Dropdown မထပ်စေရန်နှင့် စာသားတစ်တန်းတည်း ငြိမ်စေရန် */
+  #pChart .selector-bar,
+  #bhavaSelectorBar,
+  #othersSelectorBar {
+    display: none !important;
+  }
+  #pChart .selector-bar.open,
+  #bhavaSelectorBar.open,
+  #othersSelectorBar.open {
+    display: flex !important;
+    height: 34px !important;
+    padding: 2px 8px !important;
+    align-items: center !important;
+    margin: 0 !important;
+  }
+  #pChart .chart-header {
+    height: 34px !important;
+    padding: 2px 8px !important;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    overflow: hidden !important;
+    margin: 0 !important;
+  }
+  #pChart .chart-header > span:first-child,
+  #chartTitle {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  #pChart .chart-header > div {
+    flex: 0 0 auto !important;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 3px !important;
+  }
+
+  /* ၄။ ဇာတာခွင်အားလုံး (ပင်မ + KP + ယုဂ်များ + အဋ္ဌဝဂ္ဂ) ဘယ်ညာ အထက်အောက် ဂိတ်ကုန် ချဲ့ပေးခြင်း */
+  .container {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding: 4px 6px 36px !important;
+  }
+  .card {
+    margin-bottom: 6px !important;
+  }
+  .chart-wrap,
+  #chartContainer,
+  #kpChartContainer,
+  .kp-chart-wrap,
+  .zoomable-chart-box,
+  .zoomable-chart-stage,
+  .ei-board-box,
+  .ni-diamond-box {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: block !important;
+    box-sizing: border-box !important;
+  }
+
+  /* ထောင်လိုက် (Portrait - ဖုန်း/Tablet အပြည့်) */
+  .si-grid,
+  .ei-grid,
+  .chart-grid,
+  #chartContainer svg,
+  #kpChartContainer svg,
+  .zoomable-chart-stage svg,
+  .ei-board-box svg,
+  .ni-diamond-box svg {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 78vw !important;
+    min-height: 270px !important;
+    max-height: 520px !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+  }
+  .si-grid, .ei-grid, .chart-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+    grid-template-rows: repeat(4, 1fr) !important;
+  }
+
+  /* အလျားလိုက် (Landscape - Tablet/ဖုန်း အပြည့်ဂိတ်ကုန်) */
+  @media (orientation: landscape) {
+    .si-grid,
+    .ei-grid,
+    .chart-grid,
+    #chartContainer svg,
+    #kpChartContainer svg,
+    .zoomable-chart-stage svg,
+    .ei-board-box svg,
+    .ni-diamond-box svg {
+      width: 100% !important;
+      max-width: 100% !important;
+      height: 64vh !important;
+      min-height: 240px !important;
+      max-height: 460px !important;
+    }
+  }
+
+  /* ၅။ ဇာတာခွင်အတွင်းရှိ စာသား ဂဏန်းများ ဆွဲဆန့်မသွားစေဘဲ ပုံမှန်အရွယ်အစား ငြိမ်စေရန် */
+  .si-cell .p-tag {
+    font-size: clamp(0.72rem, 2.1vw, 0.88rem) !important;
+    line-height: 1.22 !important;
+    transform: none !important;
+  }
+
+  /* ၆။ အမှောင်မုဒ် (Dark Mode) တွင် နှစ်တစ်ရာပြက္ခဒိန်နှင့် ဂြိုဟ်သွားဇယားရှိ မမြင်ရသော စာသားများ ထင်ရှားစေရန် */
+  [data-theme="dark"] #pCentury *,
+  [data-theme="dark"] #pEphemeris .card-header,
+  [data-theme="dark"] #pEphemeris .chart-header,
+  [data-theme="dark"] #pEphemeris div:not(:has(table)):not(:has(select)):not(:has(input)) {
+    color: #e2e8f0 !important;
+  }
+  [data-theme="dark"] #pCentury [style*="color:#1"],
+  [data-theme="dark"] #pCentury [style*="color: #1"],
+  [data-theme="dark"] #pCentury [style*="color:#0"],
+  [data-theme="dark"] #pCentury [style*="color: #0"],
+  [data-theme="dark"] #pCentury [style*="rgb(21"],
+  [data-theme="dark"] #pCentury [style*="rgb(20"],
+  [data-theme="dark"] #pEphemeris [style*="color:#1"],
+  [data-theme="dark"] #pEphemeris [style*="color: #1"],
+  [data-theme="dark"] #pEphemeris [style*="rgb(21"],
+  [data-theme="dark"] #pEphemeris [style*="rgb(20"] {
+    color: #7dd3fc !important;
+  }
+
+/* ---- 18 id="jyotishMasterCleanStyle" ---- */
+  /* ၁။ နဖူးစီးအပြာရောင်နှင့် ခေါင်းစဉ်ခလုတ်များကြား ဖြတ်နေသော မျဉ်းကြောင်း/အရိပ်ကို ဖျောက်ပြီး အပြာတစ်ရောင်တည်း ဖြစ်စေရန် */
+  .app-bar {
+    background-color: var(--j-blue) !important;
+    border-bottom: none !important;
+    box-shadow: none !important;
+  }
+  #mainTabs, .main-tabs {
+    background-color: var(--j-blue) !important;
+    border-top: none !important;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.16) !important;
+  }
+  .app-bar-right {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+  }
+  .app-bar .icon-btn {
+    width: 34px !important;
+    height: 34px !important;
+    font-size: 1.05rem !important;
+  }
+
+  /* ၂။ KP ဇာတာခွင် အောက်ရောက်လွန်းနေခြင်းကို အပေါ်တင်ရန် အပေါ်က နေရာယူလွန်းသော စာတန်းများ ဖယ်ရှားခြင်း */
+  .sub-chart-zoom-bar,
+  #chartZoomBar,
+  [class*="zoom-bar"] {
+    display: none !important;
+  }
+  #pKP > .card:first-child > .chart-header:first-child {
+    display: none !important;
+  }
+
+  /* ၃။ ပင်မ ဇာတာခွင် (#pChart) တွင် ဘာဝ/ဝဂ္ဂ Dropdown နှစ်ခုလုံး မထပ်စေဘဲ ခလုတ်နှိပ်မှ ပေါ်စေရန် */
+  #pChart .selector-bar,
+  #bhavaSelectorBar,
+  #othersSelectorBar {
+    display: none !important;
+  }
+  #pChart .selector-bar.open,
+  #bhavaSelectorBar.open,
+  #othersSelectorBar.open {
+    display: flex !important;
+    height: 34px !important;
+    padding: 2px 8px !important;
+    align-items: center !important;
+    margin: 0 !important;
+  }
+  #pChart .chart-header {
+    height: 34px !important;
+    padding: 2px 8px !important;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    overflow: hidden !important;
+    margin: 0 !important;
+  }
+  #pChart .chart-header > span:first-child,
+  #chartTitle {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  #pChart .chart-header > div {
+    flex: 0 0 auto !important;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 3px !important;
+  }
+
+  /* ၄။ ဇာတာခွင်အားလုံး ဘယ်ညာ အလယ်တည့်တည့် ကျရောက်ပြီး အထက်အောက် တန်းတူညီညာစေရန် */
+  .container {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding: 4px 6px 36px !important;
+    box-sizing: border-box !important;
+  }
+  .card {
+    margin-bottom: 6px !important;
+  }
+  .chart-wrap,
+  #chartContainer,
+  #kpChartContainer,
+  .kp-chart-wrap,
+  .zoomable-chart-box,
+  .zoomable-chart-stage,
+  .ei-board-box,
+  .ni-diamond-box {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    box-sizing: border-box !important;
+  }
+
+  /* ထောင်လိုက် (Portrait) */
+  .si-grid,
+  .ei-grid,
+  .chart-grid,
+  #chartContainer svg,
+  #kpChartContainer svg,
+  .zoomable-chart-stage svg,
+  .ei-board-box svg,
+  .ni-diamond-box svg {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 76vw !important;
+    min-height: 270px !important;
+    max-height: 500px !important;
+    margin: 0 auto !important;
+    box-sizing: border-box !important;
+  }
+  .si-grid, .ei-grid, .chart-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+    grid-template-rows: repeat(4, 1fr) !important;
+  }
+
+  /* အလျားလိုက် (Landscape) */
+  @media (orientation: landscape) {
+    .si-grid,
+    .ei-grid,
+    .chart-grid,
+    #chartContainer svg,
+    #kpChartContainer svg,
+    .zoomable-chart-stage svg,
+    .ei-board-box svg,
+    .ni-diamond-box svg {
+      width: 100% !important;
+      max-width: 100% !important;
+      height: 64vh !important;
+      min-height: 240px !important;
+      max-height: 460px !important;
+    }
+  }
+
+  /* ၅။ ဇာတာခွင်အတွင်းရှိ စာသား ဂဏန်းများ ဆွဲဆန့်မသွားစေဘဲ ပုံမှန်အရွယ်အစား ငြိမ်စေရန် */
+  .si-cell .p-tag {
+    font-size: clamp(0.72rem, 2.1vw, 0.88rem) !important;
+    line-height: 1.22 !important;
+    transform: none !important;
+  }
+
+  /* ၆။ အမှောင်မုဒ် (Dark Mode) စာသားအရောင် ညှိချက် */
+  [data-theme="dark"] #pCentury *,
+  [data-theme="dark"] #pEphemeris .card-header,
+  [data-theme="dark"] #pEphemeris .chart-header,
+  [data-theme="dark"] #pEphemeris div:not(:has(table)):not(:has(select)):not(:has(input)) {
+    color: #e2e8f0 !important;
+  }
+  [data-theme="dark"] #pCentury [style*="color:#1"],
+  [data-theme="dark"] #pCentury [style*="color: #1"],
+  [data-theme="dark"] #pCentury [style*="color:#0"],
+  [data-theme="dark"] #pCentury [style*="color: #0"],
+  [data-theme="dark"] #pCentury [style*="rgb(21"],
+  [data-theme="dark"] #pCentury [style*="rgb(20"],
+  [data-theme="dark"] #pEphemeris [style*="color:#1"],
+  [data-theme="dark"] #pEphemeris [style*="color: #1"],
+  [data-theme="dark"] #pEphemeris [style*="rgb(21"],
+  [data-theme="dark"] #pEphemeris [style*="rgb(20"] {
+    color: #7dd3fc !important;
+  }
+/* ပုံ (၁) Jyotish App နဖူးစီးအပြာရောင်အတိအကျ နှင့် ကြားမျဉ်းလုံးဝမပါဘဲ တစ်သားတည်းညှိခြင်း */
+.app-bar,
+#mainTabs,
+.main-tabs {
+  background: #15659c !important;
+  background-color: #15659c !important;
+  border: none !important;
+  border-top: none !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+}
+
+/* ---- 19 id="jyMasterPolishStyle" ---- */
+  /* ၁။ Jyotish App ခေါင်းစဉ် ပုံမှန်အတိုင်း (ဇာတာရှင်အမည် ပါဝင်အောင်) ပြန်ထားခြင်း */
+  .app-title { font-size: 1.05rem !important; }
+  .app-title::after { content: none !important; }
+
+  /* ၂။ ဘာဝ နှင့် ဝဂ္ဂ Dropdown နှစ်ခု မထပ်စေရန် */
+  #pChart .selector-bar { display: none !important; }
+  #pChart .selector-bar.open { display: flex !important; }
+
+  /* ၃။ ပုံ (၂) နှင့် (၃) Jyotish App ကဲ့သို့ အလျားလိုက် HTML တစ်ခုလုံး ဘယ်ညာ အပြည့်ကျယ်စေရန် နှင့် ဇာတာခွင် ဆိုဒ် ညှိခြင်း */
+  .container {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 6px 8px 40px !important;
+    box-sizing: border-box !important;
+  }
+  .si-grid, .ei-grid, .chart-grid,
+  #chartContainer svg, #kpChartContainer svg, .zoomable-chart-stage svg {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 315px !important;
+    min-height: 315px !important;
+    max-height: 315px !important;
+    margin: 0 auto !important;
+  }
+  @media (orientation: landscape) {
+    .container, #pChart, #pDasha, #pStrength, #pAshta, #pPanch, #pKP, #pYoga, #pCentury, #pEphemeris, #pSettings, .card {
+      width: 100% !important;
+      max-width: 100% !important;
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+    }
+    .si-grid, .ei-grid, .chart-grid,
+    #chartContainer svg, #kpChartContainer svg, .zoomable-chart-stage svg {
+      height: 295px !important;
+      min-height: 295px !important;
+      max-height: 295px !important;
+    }
+  }
+
+  /* ၄။ Drawer အကျယ်၊ အရိပ် နှင့် ပယောဂနက္ခတ် ခလုတ် အရောင်တူညီစေရန် */
+  [id*="drawer" i], .drawer-panel, .sidebar {
+    width: 275px !important;
+    max-width: 78vw !important;
+    box-shadow: 4px 0 18px rgba(0, 0, 0, 0.45) !important;
+  }
+  [id*="drawer" i] button, .drawer-panel button {
+    background-color: transparent !important;
+    color: var(--text) !important;
+    border-color: var(--border) !important;
+  }
+  [id*="drawer" i] button.active, .drawer-panel button.active {
+    background-color: rgba(21, 101, 156, 0.14) !important;
+    color: var(--accent) !important;
+  }
+
+  /* ၅။ ပယောဂနက္ခတ် ဇယား (#jy-pyg-overlay) အောက်ဆုံးထိ ဆွဲချိန် ပင်မမျက်နှာစာများ လုံးဝမမြင်ရစေရန် */
+  #jy-pyg-overlay {
+    background-color: var(--bg) !important;
+    color: var(--text) !important;
+    height: 100dvh !important;
+    overflow: hidden !important;
+  }
+  .jy-pyg-pane {
+    padding-bottom: 60px !important;
+    background-color: var(--bg) !important;
+  }
+
+  /* ၆။ Drawer အရိပ်အလွှာ */
+  #jyRealtimeBackdrop {
+    display: none; position: fixed; inset: 0; width: 100vw; height: 100vh;
+    background: rgba(0, 0, 0, 0.50); z-index: 2147483000; opacity: 0;
+    transition: opacity 0.20s ease; touch-action: none !important;
+  }
+  #jyRealtimeBackdrop.visible { display: block; opacity: 1; }
+
+/* ---- 20 id="jyLandscapeFullChartFix" ---- */
+  /* ဖုန်းနှင့် Tablet အလျားလိုက် (Landscape) လှည့်ကြည့်ချိန် အလယ်မှာ စုမနေဘဲ ဘယ်ညာ ဂိတ်ကုန်အပြည့်ယူစေရန် */
+  @media (orientation: landscape) {
+    html body .container,
+    html body #pChart,
+    html body #pKP,
+    html body #pYoga,
+    html body #pAshta,
+    html body .card,
+    html body .chart-wrap,
+    html body #chartContainer,
+    html body #kpChartContainer,
+    html body .kp-chart-wrap,
+    html body .zoomable-chart-box,
+    html body .zoomable-chart-stage,
+    html body .ei-board-box,
+    html body .ni-diamond-box {
+      width: 100% !important;
+      max-width: 100% !important;
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+      box-sizing: border-box !important;
+    }
+
+    html body .si-grid,
+    html body .ei-grid,
+    html body .chart-grid,
+    html body #chartContainer svg,
+    html body #kpChartContainer svg,
+    html body .zoomable-chart-stage svg,
+    html body .ei-board-box svg,
+    html body .ni-diamond-box svg {
+      width: 100% !important;
+      max-width: 100% !important;
+      height: 58vh !important;
+      min-height: 240px !important;
+      max-height: 360px !important;
+      aspect-ratio: auto !important;
+      margin: 0 !important;
+      box-sizing: border-box !important;
+    }
+
+    html body .si-grid,
+    html body .ei-grid,
+    html body .chart-grid {
+      display: grid !important;
+      grid-template-columns: repeat(4, 1fr) !important;
+      grid-template-rows: repeat(4, 1fr) !important;
+    }
+  }
+
+/* ---- 21 id="jyPic2HeaderAndSpacing" ---- */
+  /* ၁။ ပုံ (၂) Jyotish App ကဲ့သို့ ထိပ်ဆုံး Header နှင့် Tab ခေါင်းစဉ် အမြင့်/အကွာအဝေး */
+  html body .app-bar {
+    height: 54px !important;
+    min-height: 54px !important;
+    max-height: 54px !important;
+    padding: 0 14px !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+  html body #mainTabs,
+  html body .main-tabs {
+    height: 44px !important;
+    min-height: 44px !important;
+    max-height: 44px !important;
+    padding: 0 6px !important;
+    gap: 4px !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+  html body #mainTabs .m-tab,
+  html body .main-tabs .m-tab {
+    height: 44px !important;
+    line-height: 44px !important;
+    padding: 0 15px !important;
+    font-size: 0.86rem !important;
+    letter-spacing: 0.01em !important;
+  }
+
+  /* ၂။ နှစ်လရက်၊ အချိန်ဇုန် နှင့် ရက်ရွှေ့မြှားဘား (.info-strip) အပေါ် Tab နှင့် မကပ်စေဘဲ ပုံ (၂) အတိုင်း သပ်ရပ်စေရန် */
+  html body .info-strip {
+    padding: 10px 14px !important;
+    margin-top: 2px !important;
+    margin-bottom: 4px !important;
+    line-height: 1.5 !important;
+    border-bottom: 1px solid var(--border) !important;
+  }
+  html body .info-text {
+    font-size: 0.78rem !important;
+    line-height: 1.48 !important;
+  }
+  html body .step-btns {
+    gap: 6px !important;
+  }
+  html body .step-btn {
+    padding: 6px 11px !important;
+    border-radius: 5px !important;
+  }
+
+  /* ၃။ ပုံ (၁) တွင် ဘာဝ နှင့် ဝဂ္ဂ Dropdown နှစ်ခုလုံး မထပ်စေဘဲ ခလုတ်နှိပ်မှ ပေါ်စေရန် */
+  html body #pChart .selector-bar:not(.open) {
+    display: none !important;
+  }
+
+/* ---- 22 id="jyTitleAndZoomCrispFix" ---- */
+  /* ၁။ မီနူးဘေးက "ဇာတာပရုဂန်" လုံးဝ မပေါ်စေဘဲ "Jyotish Myanmar" တစ်ခုတည်း အသေတည်ငြိမ်စေရန် */
+  html body .app-bar-left .app-title,
+  html body #appTitle {
+    display: inline-block !important;
+    font-size: 0 !important;
+    line-height: 0 !important;
+    color: transparent !important;
+    overflow: hidden !important;
+    width: auto !important;
+    max-width: none !important;
+  }
+  html body .app-bar-left .app-title::before,
+  html body #appTitle::before {
+    content: "Jyotish Myanmar" !important;
+    display: inline-block !important;
+    font-size: 16.5px !important;
+    line-height: 1.3 !important;
+    font-weight: 700 !important;
+    color: #ffffff !important;
+    white-space: nowrap !important;
+  }
+  html body .app-bar-left .app-title::after,
+  html body #appTitle::after {
+    content: none !important;
+    display: none !important;
+  }
+
+  /* ၂။ ဇာတာခွင်ကို Zoom ချဲ့သည့်အခါ အထဲက စာသား ဂြိုဟ် ဂဏန်းများ ပုံမှန်အချိုးအစားတိုင်း ကြည်လင်နေစေရန် */
+  .zoomable-chart-stage {
+    transform-origin: 0 0 !important;
+    backface-visibility: hidden !important;
+    -webkit-font-smoothing: antialiased !important;
+  }
+  .zoomable-chart-box.is-zoomed .si-cell .p-tag {
+    font-size: 0.78rem !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0 !important;
+  }
+
+/* ---- 23 id="jyFixedReadableChart" ---- */
+  /* ၁။ Zoom ဆွဲချဲ့၍ စာလုံးများ ပုံပျက်ကြီးထွားခြင်းကို ပိတ်ထားပြီး မူလအနေအထားအတိုင်း ပုံသေထားခြင်း */
+  .zoomable-chart-stage {
+    transform: none !important;
+  }
+  .sub-chart-zoom-bar, #chartZoomBar {
+    display: none !important;
+  }
+
+  /* ၂။ ဂြိုဟ်နာမည်၊ အံသာ နှင့် စာသားများကို Zoom ချဲ့စရာမလိုဘဲ ရှင်းရှင်းလင်းလင်း မြင်နိုင်သော အရွယ်အစား ပုံသေသတ်မှတ်ခြင်း */
+  .si-cell .p-tag,
+  .ei-cell .p-tag {
+    font-size: 13px !important;
+    line-height: 1.25 !important;
+    font-weight: 600 !important;
+    letter-spacing: 0 !important;
+  }
+  #chartContainer svg text,
+  #kpChartContainer svg text,
+  .zoomable-chart-stage svg text {
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
+  }
+
+  /* Tablet / ဖုန်း အလျားလိုက် (Landscape) တွင် စာသားအရွယ်အစား ပိုမိုကြည်လင်စေရန် */
+  @media (orientation: landscape) {
+    .si-cell .p-tag,
+    .ei-cell .p-tag {
+      font-size: 14px !important;
+      line-height: 1.28 !important;
+    }
+    #chartContainer svg text,
+    #kpChartContainer svg text,
+    .zoomable-chart-stage svg text {
+      font-size: 13px !important;
+    }
+  }
+
+/* ---- 24 id="jyChartSwipeEnableStyle" ---- */
+  /* ဇာတာခွင်ပေါ်တွင် လက်ဖြင့် ဘေးတိုက်ပွတ်ဆွဲခွင့် ပြန်ဖွင့်ပေးခြင်း */
+  .zoomable-chart-box,
+  .zoomable-chart-stage,
+  #chartContainer,
+  #kpChartContainer,
+  .si-grid,
+  .ei-grid,
+  .chart-grid {
+    touch-action: pan-y !important;
+  }
+
+/* ---- 25 id="jyChartPassThroughStyle" ---- */
+  /* ဇာတာခွင် အတွင်းပိုင်းရှိ အလွှာများက လက်ချောင်းထိတွေ့မှုကို ပိတ်ဆို့မထားစေရန် */
+  #chartContainer,
+  #chartContainer *,
+  #kpChartContainer,
+  #kpChartContainer *,
+  .zoomable-chart-box,
+  .zoomable-chart-stage,
+  .si-grid,
+  .ei-grid,
+  .chart-grid {
+    pointer-events: none !important;
+    touch-action: auto !important;
+  }
+  /* ဇာတာခွင် အပြင်ဘက် Card ကိုမူ ပုံမှန်အတိုင်း ပွတ်ဆွဲခွင့် ပြန်ဖွင့်ပေးခြင်း */
+  .chart-wrap {
+    pointer-events: auto !important;
+    touch-action: pan-y !important;
+  }
+
+/* ---- 26 id="jyJyotishExactLayoutStyle" ---- */
+  /* ၁။ Jyotish App အတိုင်း Sub-tabs အောက်တွင် အမြင့်ပုံသေထား၍ ဇာတာခွင် တစ်ချက်မျှ မရွေ့စေရန် */
+  #pChart .sub-tabs {
+    margin-bottom: 42px !important;
+  }
+  #pChart .selector-bar {
+    margin-top: -39px !important;
+    margin-bottom: 5px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    max-height: 34px !important;
+    padding: 0 8px !important;
+    display: flex !important;
+    align-items: center !important;
+    box-sizing: border-box !important;
+  }
+  #pChart .selector-bar:not(.open) {
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+
+  /* ၂။ ဇာတာခွင်အောက် ရွှေ့ထားသော ခလုတ်တန်းများကို ကပ်ကပ်ရပ်ရပ် သပ်ရပ်စေရန် */
+  .jy-bottom-chart-controls {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 5px !important;
+    padding: 6px 8px 4px !important;
+    border-top: 1px solid var(--border) !important;
+    background: var(--card) !important;
+  }
+  .jy-bottom-chart-controls > div {
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+    min-height: 30px !important;
+  }
+
+  /* ၃။ ဇာတာခွင်အားလုံး (ပင်မ + KP + ယုဂ်များ + အဋ္ဌဝဂ္ဂ) အရွယ်အစား တစ်ပြေးညီ တူညီစေရန် */
+  .si-grid, .ei-grid, .chart-grid,
+  #chartContainer svg, #kpChartContainer svg, .zoomable-chart-stage svg, .ei-board-box svg, .ni-diamond-box svg {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 325px !important;
+    min-height: 325px !important;
+    max-height: 325px !important;
+    margin: 0 auto !important;
+    box-sizing: border-box !important;
+  }
+
+  /* ၄။ ဒသာစာမျက်နှာ (#pDasha) အလင်း/အမှောင် ခလုတ်နှိပ်ချိန် စာများ မလှုပ်ခါစေရန် */
+  #pDasha, #pDasha * {
+    transition: none !important;
+  }
+  #pDasha table.j-table th,
+  #pDasha table.j-table td {
+    height: 36px !important;
+    line-height: 1.3 !important;
+    padding: 6px 8px !important;
+    box-sizing: border-box !important;
+  }
+
+/* ---- 27 id="jyFixChartHeightSync" ---- */
+  /* ၁။ Sub-tabs အောက်တွင် အမြင့် 44px အသေသတ်မှတ်ထားသော အကွက် (Slot) ဖန်တီးခြင်း */
+  #jyFixedSlotBox {
+    position: relative !important;
+    width: 100% !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    max-height: 44px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    background: var(--card) !important;
+  }
+
+  /* ၂။ စာသားတန်းနှင့် Dropdown ဘောက်စ် နှစ်ခုလုံးကို ထို 44px အကွက်ထဲတွင် တစ်ထပ်တည်း အသေထပ်ထားခြင်း (display: none မသုံးတော့ပါ) */
+  #jyChartTypeCaption,
+  #jyFixedSlotBox .selector-bar {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    max-height: 44px !important;
+    margin: 0 !important;
+    padding: 0 12px !important;
+    display: flex !important;
+    align-items: center !important;
+    box-sizing: border-box !important;
+    background: var(--card) !important;
+  }
+
+  #jyChartTypeCaption {
+    font-size: 0.86rem !important;
+    font-weight: 600 !important;
+    color: var(--text) !important;
+    z-index: 1;
+  }
+
+  /* Dropdown ဘောက်စ် ဖွင့်ချိန်တွင် အပေါ်မှ တိုက်ရိုက် ဖုံးအုပ်ပေါ်လာစေခြင်း (အောက်က ဇာတာခွင်နှင့် ခလုတ်များ လုံးဝ မလှုပ်ပါ) */
+  #jyFixedSlotBox .selector-bar {
+    z-index: 2;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+  #jyFixedSlotBox .selector-bar.open {
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+
+  /* ၃။ ဇာတာခွင်အောက်ရှိ ခလုတ်တန်းများ စာသားအရှည်ပြောင်းသော်လည်း အမြင့်/အကျယ် လုံးဝ မလှုပ်စေရန် အသေထိန်းခြင်း */
+  #jyMovedControlsBox {
+    height: 78px !important;
+    min-height: 78px !important;
+    max-height: 78px !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+  }
+  #jyMovedControlsBox > div {
+    height: 32px !important;
+    min-height: 32px !important;
+    max-height: 32px !important;
+    flex-wrap: nowrap !important;
+    overflow: hidden !important;
+  }
+  #jyMovedControlsBox > div:first-child > span:first-child {
+    max-width: 95px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    display: inline-block !important;
+  }
+
+/* ---- 28 id="jyPlanetTablePolishStyle" ---- */
+  /* ၁။ ပုံ (၂) အပေါ်ပိုင်း ရာသီ၊ ဘာဝ၊ နဝင်း၊ ဝဂ္ဂ ခလုတ် ၄ ခု ဘယ်ထောင့်မှ ညာထောင့်ထိ ညီညာစေရန် */
+  #pChart > .card:first-child .sub-tabs {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+    width: 100% !important;
+    padding: 0 !important;
+    gap: 0 !important;
+  }
+  #pChart > .card:first-child .sub-tabs .s-tab {
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 10px 2px !important;
+    font-size: 0.82rem !important;
+    text-align: center !important;
+  }
+
+  /* အောက်ဘက် ဂြိုဟ်စာရင်း Sub-tabs များ စာသားမထပ်စေဘဲ ဘေးတိုက်ပွတ်ဆွဲနိုင်ရန် */
+  #pChart > .card:not(:first-child) .sub-tabs {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    scrollbar-width: none !important;
+    gap: 4px !important;
+    padding: 0 6px !important;
+  }
+  #pChart > .card:not(:first-child) .sub-tabs::-webkit-scrollbar { display: none !important; }
+  #pChart > .card:not(:first-child) .sub-tabs .s-tab {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-width: max-content !important;
+    padding: 10px 12px !important;
+    font-size: 0.80rem !important;
+    white-space: nowrap !important;
+  }
+
+  /* ၂။ ပုံ (၄) Jyotish App ကဲ့သို့ ဇာတာခွင်ကို ဘယ်ထောင့်ညာထောင့် အပြည့်ထားပြီး ထောင်လိုက် ကျဉ်းပေးခြင်း */
+  .si-grid, .ei-grid, .chart-grid,
+  #chartContainer svg, #kpChartContainer svg, .zoomable-chart-stage svg {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 275px !important;
+    min-height: 275px !important;
+    max-height: 275px !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  /* ၃။ ပုံ (၃) ဥုစ်၊ ကသစ်၊ တြိဂုဏ်း၊ မိတ်၊ ပြ၊ နိစ်၊ ရန်၊ ဥဒါသိန် သင်္ကေတများ တန်းစီညီမျှစေခြင်း */
+  #jyMovedControlsBox {
+    height: auto !important;
+    min-height: 82px !important;
+    max-height: none !important;
+    padding: 6px 8px !important;
+  }
+  .jy-legend-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 4px 6px !important;
+    width: 100% !important;
+    margin-top: 4px !important;
+    align-items: center !important;
+  }
+  .jy-legend-grid > span,
+  .jy-legend-grid > div {
+    display: flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    font-size: 0.74rem !important;
+    white-space: nowrap !important;
+  }
+
+/* ---- 29 id="jyNativeAppPolishStyle" ---- */
+  /* ၁။ နှစ်လရက်/အချိန်ဇုန်ဘား (.info-strip) နှင့် ရာသီ/ဘာဝ အထက် ဟာနေသော နေရာလွတ် ကျစ်လျစ်စေရန် */
+  html body .info-strip {
+    padding: 5px 10px !important;
+    margin: 0 !important;
+    min-height: 0 !important;
+    line-height: 1.32 !important;
+    gap: 6px !important;
+  }
+  html body .info-text {
+    font-size: 0.74rem !important;
+    line-height: 1.32 !important;
+  }
+  html body .container {
+    padding-top: 3px !important;
+  }
+  html body #pChart > .card:first-child {
+    margin-top: 0 !important;
+  }
+
+  /* ၂။ Telegram ကဲ့သို့ စက်ဝိုင်းအလင်း/အမှောင် ပြေးလွှားမှု (Circular Ripple Reveal) */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+    mix-blend-mode: normal !important;
+  }
+  ::view-transition-new(root) {
+    z-index: 999999 !important;
+  }
+  #jyThemeRippleMask {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2147483640;
+    transition: clip-path 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* ၃။ အထက်အောက်/ဘေးတိုက် အစွန်းရောက်ချိန် မျော့ကွင်းကဲ့သို့ ပြန်ကန်မှု (Elastic Rubber-band) */
+  #jyElasticWrapper {
+    will-change: transform;
+  }
+
+/* ---- 30  ---- */
+  /* ဇာတာခွင်အောက်က ရာသီ (Rashi) | နဝင်း (Navamsa) | ဘာဝ (Bhava) ခလုတ် ၃ ခု ဘယ်ထောင့်ညာထောင့် ဘောင်ပြည့် ညီမျှစေရန် */
+  #pKP .jy-kp-rashi-bottom {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    width: 100% !important;
+    padding: 0 !important;
+    gap: 0 !important;
+    box-sizing: border-box !important;
+  }
+  #pKP .jy-kp-rashi-bottom > button,
+  #pKP .jy-kp-rashi-bottom > div,
+  #pKP .jy-kp-rashi-bottom .s-tab {
+    width: 100% !important;
+    min-width: 0 !important;
+    text-align: center !important;
+    justify-content: center !important;
+    padding: 10px 4px !important;
+    box-sizing: border-box !important;
+  }
+
+/* ---- 31 id="jyGocharaYearPencilStyle" ---- */
+  /* ခဲတံခလုတ် ဒီဇိုင်း */
+  #jyGocharaPencilBtn {
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: #ffffff;
+    width: 34px;
+    height: 30px;
+    border-radius: 5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    margin-left: 6px;
+    vertical-align: middle;
+    position: relative;
+    z-index: 10;
+  }
+
+  /* နှစ် (Year) ရိုက်ထည့်ရန် Popup Modal (ကောဇာနှစ်ချုပ် အလွှာအားလုံး၏ အပေါ်ဆုံးတွင် ရှိစေမည်) */
+  #jyGocharaYearModal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.62);
+    z-index: 2147483647 !important;
+    align-items: center;
+    justify-content: center;
+  }
+  #jyGocharaYearModal.open {
+    display: flex !important;
+  }
+  .jy-gy-box {
+    width: 86%;
+    max-width: 330px;
+    background: var(--card, #ffffff) !important;
+    color: var(--text, #1e293b) !important;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    font-family: inherit;
+    position: relative;
+    z-index: 2147483647 !important;
+  }
+  .jy-gy-head {
+    background: #15659c;
+    color: #ffffff;
+    padding: 12px 16px;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+  [data-theme="dark"] .jy-gy-head {
+    background: #223036;
+  }
+  .jy-gy-body {
+    padding: 18px 16px;
+    background: var(--card, #ffffff);
+  }
+  .jy-gy-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    display: block;
+    color: var(--text, #1e293b);
+  }
+  #jyGocharaYearInput {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    border: 1.5px solid #15659c;
+    border-radius: 6px;
+    background: var(--bg, #f8fafc);
+    color: var(--text, #0f172a);
+    box-sizing: border-box;
+    outline: none;
+  }
+  .jy-gy-btns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 0 16px 16px;
+    background: var(--card, #ffffff);
+  }
+  .jy-gy-btn {
+    padding: 9px 0;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1.5px solid #15659c;
+    background: transparent;
+    color: #15659c;
+  }
+  .jy-gy-btn.done {
+    background: #15659c;
+    color: #ffffff;
+  }
+
+/* ---- 32 id="jyExactProStyle" ---- */
+  /* ၁။ အဟောင်း CSS များကြောင့် ဖြစ်နေသော ကွက်လပ်နှင့် အုပ်နေမှုများကို ပြန်ရှင်းခြင်း */
+  .topbar {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 46px !important;
+    margin: 0 !important;
+    padding-top: 6px !important;
+    padding-bottom: 6px !important;
+    background: #19689d !important;
+    background-color: #19689d !important;
+    border: none !important;
+    box-shadow: none !important;
+    transform: none !important;
+    z-index: 1001 !important;
+    overflow: hidden !important;
+    transition: max-height 0.22s ease, padding 0.22s ease, opacity 0.2s ease !important;
+    max-height: 80px !important;
+  }
+  .topbar.jy-collapsed {
+    max-height: 0px !important;
+    min-height: 0px !important;
+    padding-top: 0px !important;
+    padding-bottom: 0px !important;
+    opacity: 0 !important;
+  }
+  #mainTabs {
+    position: sticky !important;
+    top: 0 !important;
+    left: auto !important;
+    right: auto !important;
+    width: 100% !important;
+    margin: 0 !important;
+    margin-top: -1px !important;
+    background: #19689d !important;
+    background-color: #19689d !important;
+    border: none !important;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.22) !important;
+    transform: none !important;
+    z-index: 1002 !important;
+  }
+  #mainTabs .m-tab {
+    color: rgba(255,255,255,0.75) !important;
+    border: 0 !important;
+    background: transparent !important;
+    flex-shrink: 0 !important;
+  }
+  #mainTabs .m-tab.active {
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    border: 0 !important;
+  }
+  #jySlidingBar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    background: #ffffff !important;
+    border-radius: 2px 2px 0 0;
+    pointer-events: none;
+    will-change: transform, width;
+    z-index: 10;
+  }
+
+  /* ၂။ စာမျက်နှာ ကူးပြောင်းချိန် ဆိုဒ်အကျဉ်းအကျယ် ငြိမ်သက်စေရန် */
+  .jy-swipe-stage {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    overflow-x: hidden !important;
+    width: 100% !important;
+    touch-action: pan-y !important;
+  }
+  .jy-swipe-stage > .jy-pane-current,
+  .jy-swipe-stage > .jy-pane-incoming {
+    grid-area: 1 / 1 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    backface-visibility: hidden !important;
+    -webkit-backface-visibility: hidden !important;
+  }
+  .jy-pane-incoming {
+    display: block !important;
+    z-index: 5 !important;
+    background-color: var(--bg, #ffffff) !important;
+    pointer-events: none !important;
+  }
+  body.dark .jy-pane-incoming,
+  [data-theme="dark"] .jy-pane-incoming {
+    background-color: var(--bg, #0f172a) !important;
+  }
+  .page, .tab-pane, [id^="p"] {
+    animation: none !important;
+  }
+
+  /* ၃။ ကောဇာနှစ်ချုပ် / ဂြိုဟ်ပြောင်းချိန် (#jy-gy-modal) ပုံမပျက်စေရန် */
+  #jy-gy-modal {
+    flex-direction: column !important;
+    width: 100% !important;
+    height: 100% !important;
+    overflow-y: auto !important;
+  }
+  #jy-gy-modal > div:first-child {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    flex-wrap: nowrap !important;
+  }
+
+/* ---- 33  ---- */
+    .mb-clean-wrap { max-width:450px; margin:0 auto; font-family:'Pyidaungsu','Padauk',sans-serif; color:inherit; }
+    .mb-url-bar { display:flex; justify-content:space-between; align-items:center; padding:6px 10px; border-radius:8px; background:linear-gradient(135deg, rgba(21,87,153,0.18), rgba(43,130,217,0.08)); border:1px solid rgba(43,130,217,0.35); margin-bottom:8px; font-size:11.5px; }
+    .mb-url-tag { font-family:monospace; font-weight:bold; color:#2b82d9; background:rgba(43,130,217,0.12); padding:2px 7px; border-radius:4px; }
+    .mb-input-bar { display:grid; grid-template-columns:1fr 1.15fr; gap:8px; padding:10px; border-radius:10px; background:rgba(128,128,128,0.08); border:1px solid rgba(128,128,128,0.25); margin-bottom:10px; font-size:12px; }
+    .mb-in-row { display:flex; align-items:center; gap:3px; margin-top:4px; }
+    .mb-num-in { width:34px; padding:5px 2px; text-align:center; border:1px solid rgba(128,128,128,0.45); border-radius:5px; background:rgba(255,255,255,0.06); color:inherit; font-weight:bold; font-size:13px; }
+    .mb-yr-in { width:50px; padding:5px 2px; text-align:center; border:1px solid rgba(128,128,128,0.45); border-radius:5px; background:rgba(255,255,255,0.06); color:inherit; font-weight:bold; font-size:13px; }
+    .mb-mini-btn { padding:4px 7px; border:none; border-radius:5px; background:#1e6bb8; color:#fff; font-size:11px; font-weight:bold; cursor:pointer; }
+    .mb-mini-btn.calc { background:#198754; padding:5px 8px; }
+    .mb-mini-btn.clear { background:rgba(220,53,69,0.85); }
+    .mb-banner { padding:8px 10px; border-radius:8px; background:rgba(30,107,184,0.12); border:1px solid rgba(30,107,184,0.3); font-size:12px; text-align:center; margin-bottom:10px; line-height:1.6; }
+    .mb-sec-box { padding:10px 6px; border-radius:10px; background:rgba(128,128,128,0.05); border:1px solid rgba(128,128,128,0.22); margin-bottom:10px; }
+    .mb-p2-top { display:grid; grid-template-columns:1fr 0.78fr 1fr 0.62fr; gap:5px; align-items:start; }
+    .mb-p2-body { display:grid; grid-template-columns:1fr 1.08fr; gap:8px; align-items:start; }
+    .mb-p2-left { display:flex; flex-direction:column; gap:12px; align-items:center; }
+    .mb-p2-right { display:flex; flex-direction:column; gap:12px; }
+    .mb-grid3 { width:100%; max-width:104px; margin:0 auto; border-collapse:collapse; table-layout:fixed; }
+    .mb-grid3 td { height:31px; border:1.4px solid #5279a8; text-align:center; vertical-align:middle; font-size:14px; font-weight:bold; padding:1px; }
+    .mb-grid3.open-top tr:first-child td:first-child, .mb-grid3.open-top tr:first-child td:last-child { border-top:none; border-left:none; border-right:none; }
+    .mb-grid3.wide-txt { max-width:144px; }
+    .mb-grid3.wide-txt td { height:34px; font-size:10px; line-height:1.2; padding:1px; word-break:keep-all; }
+    .mb-nk { width:100%; max-width:72px; margin:0 auto; border-collapse:collapse; table-layout:fixed; }
+    .mb-nk td { height:23px; text-align:center; font-size:13.5px; font-weight:bold; border-bottom:1.4px solid #5279a8; padding:0; }
+    .mb-nk tr:not(:first-child) td:first-child { border-right:1.4px solid #5279a8; }
+    .mb-grp-2 { display:flex; justify-content:center; gap:6px; align-items:stretch; }
+    .mb-equal-col { display:flex; flex-direction:column; align-items:center; width:24px; }
+    .mb-equal-col .mb-cell { height:22px; width:22px; display:flex; align-items:center; justify-content:center; font-size:13.5px; font-weight:bold; }
+    .mb-uline { border-bottom:1.8px solid #d97706; padding:0 3px; color:#d97706; }
+    .mb-hl-cell { background:rgba(217,119,6,0.24); color:#d97706; }
+    .mb-lbl { text-align:center; font-size:10.5px; font-weight:bold; opacity:0.88; margin-top:4px; white-space:nowrap; }
+    .mb-st-block { display:flex; align-items:flex-start; justify-content:center; gap:8px; padding:7px 10px; border-radius:9px; background:rgba(43,130,217,0.06); border:1px solid rgba(82,121,168,0.25); width:fit-content; margin:0 auto; }
+    .mb-circle-num { display:inline-flex; align-items:center; justify-content:center; width:21px; height:21px; border:1.7px solid #d97706; border-radius:50%; color:#d97706; font-weight:bold; line-height:1; }
+    .mb-t-equal { border-collapse:collapse; font-size:14px; font-weight:bold; text-align:center; }
+    .mb-t-equal td { height:24px; width:28px; padding:0 2px; vertical-align:middle; }
+    .mb-t-equal td.sep-right { border-right:1.5px solid #5279a8; }
+    .mb-t-equal tr.mid-cut td.p-col { border-bottom:2px solid #d97706; }
+    .mb-foot-lbl { font-size:10.5px; opacity:0.9; font-weight:bold; white-space:nowrap; padding-top:3px; }
+    .mb-age-mini { font-size:11px; font-weight:bold; line-height:1.55; text-align:center; margin-top:4px; opacity:0.9; }
+    .mb-wheel-row { display:grid; grid-template-columns:1fr 1fr; gap:8px; align-items:start; }
+    .mb-bhummi-bar { margin-top:9px; padding:7px 10px; border-radius:8px; font-size:12px; font-weight:bold; text-align:center; }
+    html, body, #mainContainer, .panel, .card, .m-tab, #pDasha, #pDasha *, #mainContainer *, .panel *, table, tr, td, th {
+        scroll-behavior: auto !important;
+        transition: none !important;
+        animation: none !important;
+    }
+    #pDasha { width:100% !important; max-width:100% !important; box-sizing:border-box !important; }
+
+/* ---- 34  ---- */
+    #pDasha, #pDasha * {
+        overflow-anchor: none !important;
+        transition: none !important;
+        animation: none !important;
+    }
+    .dasha-locked-box {
+        height: 168px !important;
+        min-height: 168px !important;
+        max-height: 168px !important;
+        overflow: hidden !important;
+        box-sizing: border-box !important;
+    }
+    .dasha-locked-box div, .dasha-locked-box p, .dasha-locked-box li {
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+    }
+
+/* ---- 35 id="jyotishAppCombinedLayer" ---- */
+/* JyotishApp ပုံစံနှင့် ပေါင်းစပ်ထားသော အပို UI — မူလတွက်ချက်မှု/ဒေတာများကို မပြောင်းပါ */
+#btnPrintReport { font-size: 1.05rem; }
+.app-bar-right .icon-btn { min-width: 34px; }
+.card, .chart-card, .section-card { break-inside: avoid; }
+@media print {
+  @page { size: A4; margin: 10mm; }
+  html, body { background:#fff !important; color:#111 !important; height:auto !important; overflow:visible !important; }
+  .app-bar, .main-tabs, .info-strip, .drawer-bg, .bottom-swipe-bar,
+  #btnPrintReport, #btnMenu, #btnTheme, #btnTelegram, #btnEdit, #btnNow, #btnMoreDots,
+  button, select, input, .step-btns, .chartZoomBar, #chartZoomBar { display:none !important; }
+  .container, #mainContainer { max-width:100% !important; width:100% !important; overflow:visible !important; }
+  .card { box-shadow:none !important; border:1px solid #bbb !important; background:#fff !important; color:#111 !important; }
+  table { page-break-inside:auto; }
+  tr { page-break-inside:avoid; page-break-after:auto; }
+  svg { max-width:100% !important; }
+}
+
+/* ---- 36 id="jyotish-r2-home-style" ---- */
+  #jy-home-overlay { z-index: 100100 !important; }
+  .jy-home-note { margin: 0 12px 22px; padding: 13px 14px; border: 1px solid var(--border, #dbe3ee); border-radius: 12px; background: var(--card, #fff); color: var(--text, #1e293b); font-size: .78rem; line-height: 1.55; }
+  .jy-home-note > div { margin-top: 5px; }
+  .jy-home-pending { color: #b45309; padding-top: 6px; }
+  [data-theme="dark"] .jy-home-pending, body.dark .jy-home-pending { color: #fbbf24; }
+  #btnJyHome { font-size: 1.15rem; min-width: 34px; }
+  .jy-home-card { min-height: 86px; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .jy-home-card:active { transform: scale(.97); }
+
+/* ---- 37 id="jyotishR4MobileHeaderRepair" ---- */
+  html, body { scroll-padding-top: 98px !important; }
+  body #topSwipeBar.app-bar { height:54px !important; min-height:54px !important; max-height:54px !important; width:100% !important; box-sizing:border-box !important; }
+  body #mainTabs.main-tabs { height:44px !important; min-height:44px !important; max-height:44px !important; width:100% !important; box-sizing:border-box !important; }
+  body #mainTabs .m-tab { height:44px !important; min-height:44px !important; line-height:44px !important; padding:0 13px !important; flex-shrink:0 !important; white-space:nowrap !important; }
+  #jy-header-spacer-r4 { display:block !important; height:98px !important; min-height:98px !important; max-height:98px !important; margin:0 !important; padding:0 !important; border:0 !important; }
+  @media (max-width:760px) { body #topSwipeBar.app-bar, body #mainTabs.main-tabs { width:100% !important; } }
+
+/* ---- 38 id="jyotishR4FinalOverrides" ---- */
+  #topSwipeBar.app-bar, #mainTabs.main-tabs { position:fixed !important; box-sizing:border-box !important; }
+  #topSwipeBar.app-bar { height:54px !important; min-height:54px !important; max-height:54px !important; }
+  #mainTabs.main-tabs { height:44px !important; min-height:44px !important; max-height:44px !important; }
+  #jy-header-spacer-r4 { height:98px !important; min-height:98px !important; max-height:98px !important; }
+
+/* ---- 39 id="jyotish-r6-dialog-menu-layer-fix" ---- */
+/* R6: keep modal dialogs and overflow menu above the sticky app header/tabs */
+#modalBirth.modal-bg, #modalSaveChart.modal-bg, #modalOpenChart.modal-bg {
+  position: fixed !important; inset: 0 !important; z-index: 50000 !important;
+  display: none; align-items: center !important; justify-content: center !important;
+}
+#modalBirth.modal-bg.open, #modalSaveChart.modal-bg.open, #modalOpenChart.modal-bg.open { display: flex !important; }
+#modalBirth .modal-box, #modalSaveChart .modal-box, #modalOpenChart .modal-box {
+  position: relative !important; z-index: 50001 !important;
+  max-height: calc(100dvh - 28px) !important; overflow-y: auto !important;
+  overscroll-behavior: contain;
+}
+#dotsDropdownMenu {
+  position: fixed !important; z-index: 40000 !important;
+  top: 54px !important; right: 8px !important;
+  max-height: calc(100dvh - 70px) !important; overflow-y: auto !important;
+  overscroll-behavior: contain;
+}
+.drawer-bg { z-index: 45000 !important; }
+.drawer-panel { position: relative; z-index: 45001 !important; }
+#topSwipeBar { z-index: 10000 !important; }
+#mainTabs { z-index: 9999 !important; }
+/* Keep the theme icon button legible against the blue header in both themes. */
+#btnTheme { color: #fff !important; opacity: 1 !important; }
+#btnTheme:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+/* ---- 40  ---- */
+  button[title*="Home"], .home-btn, #btnHome { display: none !important; }
+  #jyotishAppHome {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: #f2f5f9; z-index: 999999; overflow-y: auto; font-family: sans-serif;
+  }
+  .ja-header {
+    position: sticky; top: 0; z-index: 10;
+    background: linear-gradient(135deg, #0066cc, #0099ff);
+    color: #fff; padding: 20px 18px 42px 18px;
+    border-bottom-left-radius: 26px; border-bottom-right-radius: 26px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .ja-header h2 { margin: 0; font-size: 1.35rem; font-weight: 600; }
+  .ja-grid {
+    position: relative; z-index: 20;
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 12px; padding: 0 14px 35px 14px; margin-top: -28px;
+  }
+
+  .ja-card {
+    background: #ffffff; border-radius: 16px; padding: 18px 8px;
+    text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .ja-card:active { transform: scale(0.95); background: #eef4fc; }
+  .ja-icon { font-size: 28px; color: #283593; margin-bottom: 10px; }
+  .ja-title { font-size: 0.78rem; color: #333; font-weight: 600; line-height: 1.3; }
+  .ja-sub { font-size: 0.68rem; color: #666; margin-top: 2px; }
+  .ja-modal {
+    display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6); z-index: 100000; align-items: center; justify-content: center;
+  }
+  .ja-modal-box {
+    background: #fff; width: 88%; max-width: 400px; border-radius: 14px;
+    padding: 18px; box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  }
+
+<style id="jyotishCompleteMaster">
+  /* ၁။ Drawer ဘေးက အိမ်သင်္ကေတ (⌂) ဖျောက်ရန် */
+  button[title*="Home"], .home-btn, #btnHome { display: none !important; }
+
+  /* ၂။ JyotishApp Style Home Screen (ဖိုင်အဖွင့် ပင်မမျက်နှာစာ) */
+  #jyotishAppHome {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: #f2f5f9; z-index: 999999; overflow-y: auto; font-family: sans-serif;
+  }
+  /* ၂။ JyotishApp ပုံစံအတိုင်း နဖူးစီးအပြာ အသေထားပြီး ကတ်ပြားများသာ လျှောဝင်စေရန် */
+  #jyotishAppHome {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: #eef2f6; z-index: 999999;
+    display: flex; flex-direction: column; overflow: hidden; font-family: sans-serif;
+  }
+
+  /* နဖူးစီးအပြာ အခုံးနောက်ခံကို #jyotishAppHome တွင် အသေကပ်ထားခြင်း (လုံးဝမရွေ့ပါ) */
+  #jyotishAppHome::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 215px;
+    background: linear-gradient(180deg, #0072e5 0%, #0095ff 100%);
+    border-bottom-left-radius: 34px; border-bottom-right-radius: 34px;
+    z-index: 1; pointer-events: none;
+  }
+
+  /* ထိပ်ဆုံး Jyotish Myanmar ဘားတန်းကို အပေါ်ဆုံးအလွှာမှ အသေထားခြင်း */
+  .ja-header {
+    flex-shrink: 0; position: relative; z-index: 30;
+    background: #0072e5 !important;
+    color: #fff; padding: 18px 20px 14px 20px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .ja-header h2 { margin: 0; font-size: 1.35rem; font-weight: 500; letter-spacing: 0.3px; }
+
+  /* ပုံ ၂ နှင့် ပုံ ၃ (JyotishApp) အတိုင်း ကတ်ပြားဆိုဒ် ကြီးကြီးမားမား ထားပြီး အပြာတန်းထဲ မဝင်မီ အပြည့်မြင်စေရန် */
+  .ja-grid {
+    flex: 1; overflow-y: auto; position: relative; z-index: 15;
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 12px !important;
+    padding: 10px 14px 36px 14px !important;
+    margin-top: 0px !important; /* အပေါ် CSS မှ -28px ဆွဲတင်ထားခြင်းကို လုံးဝပိတ်ရန် */
+    background: transparent !important;
+    align-content: start;
+  }
+
+  .ja-card {
+    background: #ffffff; border-radius: 18px !important;
+    padding: 20px 6px 16px 6px !important;
+    text-align: center; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    min-height: 118px !important; /* ပုံ ၂ နှင့် ပုံ ၃ ကဲ့သို့ ကတ်ပြားအမြင့် ပြန်ကြီးပေးခြင်း */
+  }
+
+  .ja-icon {
+    font-size: 34px !important; color: #3f51b5 !important; margin-bottom: 10px !important;
+    line-height: 1; font-weight: 300;
+  }
+  .ja-title {
+    font-size: 0.80rem !important; color: #334155; font-weight: 600; line-height: 1.25;
+  }
+  .ja-sub {
+    font-size: 0.68rem !important; color: #64748b; margin-top: 3px; line-height: 1.2;
+  }
+
+  .ja-modal {
+    display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6); z-index: 1000000; align-items: center; justify-content: center;
+  }
+  .ja-modal-box {
+    background: #fff; width: 88%; max-width: 400px; border-radius: 14px;
+    padding: 18px; box-shadow: 0 8px 24px rgba(0,0,0,0.2); color: #1e293b;
+  }
+
+  /* ၃။ ဇာတာခွင် ဘယ်ညာအပြည့် ကျယ်ပြန့်စေရန် */
+  html, body, .wrap, .container, .panel {
+    width: 100% !important; max-width: 100% !important;
+    margin-left: 0 !important; margin-right: 0 !important; box-sizing: border-box !important;
+  }
+  .panel { padding-left: 6px !important; padding-right: 6px !important; }
+  .panel svg, .chart-wrap, .chart-box, #chartSvg, #kpChartSvg, #ashtaSvg {
+    width: 100% !important; max-width: 100% !important; height: auto !important; display: block !important; margin: 0 auto !important;
+  }
+
+  /* ၄။ အပေါ်ဘားနှင့် Tab တန်း ကြားမျဉ်း လုံးဝဖျောက်ရန် */
+  .app-bar { border-bottom: 0 !important; margin-bottom: 0 !important; box-shadow: none !important; }
+  .main-tabs { border-top: 0 !important; margin-top: -1px !important; box-shadow: none !important; }
+
+  /* ၅။ အမှောင်မုဒ် (Dark Mode) ဇာတာခွင် SVG အတွင်းသားနှင့် ဂြိုဟ်အားတိုင်များ ညှိရန် */
+  [data-theme="dark"] svg rect { fill: #1b2628 !important; }
+  [data-theme="dark"] #pStrength div[style*="height:"] { background: #1b8a5a !important; }
+  /* ၁။ ဖိုင်အဖွင့် Home Screen နှင့် အတွင်းနဖူးစီးအပြာ (#0077e6) တစ်ရောင်တည်း အတိအကျ ညှိခြင်း */
+  :root, html:not([data-theme="dark"]), body:not(.dark) {
+    --j-blue: #0077e6 !important;
+    --j-blue-dark: #0077e6 !important;
+    --primary: #0077e6 !important;
+  }
+
+  /* အပေါ်ဘား (.app-bar) နှင့် ခလုတ်တန်း (.main-tabs) ကြား 4px ဟနေခြင်းကို အတိအကျ ပိတ်ခြင်း */
+  html:not([data-theme="dark"]) .app-bar,
+  html:not([data-theme="dark"]) .app-bar[style] {
+    background: #0077e6 !important;
+    background-color: #0077e6 !important;
+    height: 50px !important;
+    border-bottom: 0 !important;
+    margin-bottom: 0 !important;
+    box-shadow: none !important;
+  }
+
+  html:not([data-theme="dark"]) .main-tabs,
+  html:not([data-theme="dark"]) #mainTabs,
+  html:not([data-theme="dark"]) .main-tabs[style] {
+    background: #0077e6 !important;
+    background-color: #0077e6 !important;
+    top: 50px !important; /* 54px အစား 50px ထားလိုက်သဖြင့် 4px အဟ လုံးဝပျောက်သွားပါမည် */
+    border-top: 0 !important;
+    margin-top: 0 !important;
+    box-shadow: none !important;
+  }
+
+  /* ၂။ ဖိုင်အဖွင့်တွင် ဖျတ်ကနဲ မလှုပ်ရှားဘဲ တည်ငြိမ်နေစေရန် */
+  #jyotishAppHome {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  html:not([data-theme="dark"]) .main-tabs {
+    box-shadow: 0 -2px 0 #0077e6 !important;
+    margin-top: -1px !important;
+    position: relative !important;
+    z-index: 302 !important;
+  }
+
+  /* အမှောင်မုဒ် နဖူးစီးဘား ၂ ခုကြား မျဉ်းလုံးဝပိတ်ရန် နှင့် စက်ရွှေ့မြှားခလုတ် (← →) ညှိရန် */
+  html[data-theme="dark"] .app-bar,
+  html[data-theme="dark"] .app-bar[style] {
+    background: #223033 !important;
+    height: 50px !important;
+    border: 0 !important;
+    margin-bottom: 0 !important;
+    z-index: 300 !important;
+  }
+  html[data-theme="dark"] .main-tabs,
+  html[data-theme="dark"] #mainTabs,
+  html[data-theme="dark"] .main-tabs[style] {
+    background: #223033 !important;
+    top: 48px !important;
+    border: 0 !important;
+    margin-top: 0 !important;
+    box-shadow: 0 -4px 0 #223033 !important;
+    position: sticky !important;
+    z-index: 305 !important;
+  }
+  html[data-theme="dark"] .step-btn {
+    background: #26383c !important;
+    color: #eceff1 !important;
+    border: 1px solid #37474f !important;
+  }
+  /* ဒသာများ (pDasha) ကို ဂြိုဟ်အား (pStrength) ကဲ့သို့ စိမ်းပြာရင့် တစ်ရောင်တည်း ညှိခြင်း */
+  html[data-theme="dark"] #pDasha div,
+  html[data-theme="dark"] #pDasha table,
+  html[data-theme="dark"] #pDasha thead,
+  html[data-theme="dark"] #pDasha tbody,
+  html[data-theme="dark"] #pDasha tr,
+  html[data-theme="dark"] #pDasha th,
+  html[data-theme="dark"] #pDasha td {
+    background: #1b2628 !important;
+    background-color: #1b2628 !important;
+    color: #eceff1 !important;
+    border-color: #2f4145 !important;
+  }
+  html[data-theme="dark"] #pDasha .dasha-now,
+  html[data-theme="dark"] #pDasha [style*="background"] {
+    background: #223033 !important;
+    background-color: #223033 !important;
+    border-color: #37474f !important;
+  }
+#jyotishAppHome {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain !important;
+  background: #f0f4f8 !important;
+  z-index: 9999 !important;
+  padding-bottom: 40px !important;
+}
+html[data-theme="dark"] #jyotishAppHome {
+  background: #12171d !important;
+}
+
+/* ---- 41 id="jyCleanFinalCss" ---- */
+  body.home-cards-open #jyotishAppHome {
+    display: flex !important;
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100dvh !important;
+    z-index: 90000 !important;
+  }
+  body.home-cards-open #topSwipeBar,
+  body.home-cards-open #jySubBarClean,
+  body.home-cards-open #mainTabs,
+  body.home-cards-open #mainInfoStrip,
+  body.home-cards-open #jy-header-spacer-r4 {
+    display: none !important;
+  }
+  #jySubBarClean {
+    position: fixed; top: 0; left: 0; right: 0; height: 54px;
+    background: var(--bar, #15659c); color: #fff;
+    display: none; align-items: center; justify-content: space-between;
+    padding: 0 10px; z-index: 85000;
+  }
+  #jySubBarClean button {
+    width: 38px; height: 38px; background: transparent; border: none;
+    color: #fff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+  }
+  body.sub-page-mode #jySubBarClean { display: flex !important; }
+  body.sub-page-mode #topSwipeBar,
+  body.sub-page-mode #mainTabs,
+  body.sub-page-mode #mainInfoStrip,
+  body.sub-page-mode #kpSubTabsBar { display: none !important; }
+  body.chart-mode #topSwipeBar, body.kp-mode #topSwipeBar { display: flex !important; z-index: 85000 !important; }
+  body.chart-mode #mainInfoStrip, body.kp-mode #mainInfoStrip { display: flex !important; }
+  body.kp-mode #mainTabs { display: none !important; }
+  #drawerBg, #drawerPanel { z-index: 999999 !important; }
+  #btnPrintReport, #jy-pyg-drawer-btn, #jy-pyg-hdr, #jy-gy-back, #btnBackFromSettings,
+  #pmOverlay > div:first-child, #jy-gy-modal > div:first-child, #pMahabote .mb-input-bar { display: none !important; }
+  #jy-pyg-overlay.open, #pmOverlay[style*="block"], #jy-gy-modal.open {
+    position: fixed !important; top: 54px !important; left: 0 !important; right: 0 !important; bottom: 0 !important;
+    height: calc(100dvh - 54px) !important; z-index: 80000 !important;
+  }
+
+/* ---- 42 id="jyAllFeaturesRestoredCss" ---- */
+  /* ၁။ အပေါ်နဖူးစီးဘား ရှင်းလင်းစေရန် (အိမ်ပုံ ⌂ ဖျောက်ပြီး Jyotish Myanmar အပြည့်ပေါ်စေရန်) */
+  #btnJyHome { display: none !important; }
+  #topName, .app-title {
+    max-width: none !important;
+    overflow: visible !important;
+    text-overflow: unset !important;
+  }
+
+  /* ၂။ ပင်မ Tab ၅ ခု စာလုံး အပြည့်အစုံ ပေါ်စေရန် နှင့် အောက်ခြေ အဖြူကြောင်းလေး */
+  #mainTabs {
+    position: relative !important;
+    display: flex !important;
+    overflow-x: auto !important;
+    scrollbar-width: none !important;
+  }
+  #mainTabs::-webkit-scrollbar { display: none !important; }
+  #mainTabs .m-tab {
+    flex: 1 0 auto !important;
+    padding: 0 13px !important;
+    font-size: 0.84rem !important;
+    white-space: nowrap !important;
+    overflow: visible !important;
+    text-overflow: unset !important;
+    border-bottom: none !important;
+  }
+  #jyRestoredWhiteLine {
+    position: absolute;
+    bottom: 0; left: 0;
+    height: 3.5px;
+    background: #ffffff !important;
+    border-radius: 3px 3px 0 0;
+    pointer-events: none;
+    z-index: 99;
+    transition: transform 0.22s ease, width 0.22s ease;
+  }
+
+  /* ၃။ စာမျက်နှာသစ် နဖူးစီးဘား (#jySubBarClean) ခလုတ်များ ကျစ်လျစ်သေးငယ်စေရန် */
+  #jySubBarClean button {
+    width: 38px !important;
+    min-width: 38px !important;
+    max-width: 38px !important;
+    height: 38px !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    color: #ffffff !important;
+  }
+
+  /* ၄။ Drawer ထဲတွင် ဖိုင်အဖွင့် ကတ်ပြားများ ခလုတ် နှင့် အလင်း/အမှောင် ညီညွတ်စေရန် */
+  html:not([data-theme="dark"]) #topSwipeBar,
+  html:not([data-theme="dark"]) #jySubBarClean {
+    background: #15659c !important;
+    color: #ffffff !important;
+  }
+  html:not([data-theme="dark"]) #mainTabs {
+    background: #125888 !important;
+  }
+  html[data-theme="dark"] #topSwipeBar,
+  html[data-theme="dark"] #jySubBarClean {
+    background: #223033 !important;
+    color: #eceff1 !important;
+  }
+  html[data-theme="dark"] #mainTabs {
+    background: #1e2a2d !important;
+  }
+
+/* ---- 43 id="jyPolishAllSubPagesCss" ---- */
+  /* ၁။ နဖူးစီးအောက်က ဟာနေသော ကွက်လပ်များ အားလုံး ကပ်စေ့သွားစေရန် */
+  body.sub-page-mode #jy-header-spacer-r4,
+  body.kp-mode #jy-header-spacer-r4,
+  body.home-cards-open #jy-header-spacer-r4 {
+    height: 54px !important;
+    min-height: 54px !important;
+    max-height: 54px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* ၂။ ပင်မဇာတာခွင် (chart-mode) မှလွဲ၍ ကျန်စာမျက်နှာအားလုံးတွင် အချိန်ဇုန်/ရက်ရွှေ့မြှားဘား လုံးဝ ဖျောက်ထားရန် */
+  body.sub-page-mode #mainInfoStrip,
+  body.sub-page-mode .info-strip,
+  body.kp-mode #mainInfoStrip,
+  body.kp-mode .info-strip,
+  body.home-cards-open #mainInfoStrip,
+  body.home-cards-open .info-strip {
+    display: none !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+  }
+
+  /* ၃။ ပယောဂနက္ခတ် စာမျက်နှာ အလင်း/အမှောင် အရောင်ညီညွတ်စေရန် */
+  #pPayoga button,
+  #pPayoga .sub-tab,
+  #pPayoga [data-pyg] {
+    color: var(--text, #1e293b) !important;
+    opacity: 1 !important;
+  }
+  #pPayoga button.active,
+  #pPayoga .sub-tab.active,
+  #pPayoga [data-pyg].active {
+    color: #0077e6 !important;
+    border-bottom: 2px solid #0077e6 !important;
+    font-weight: 700 !important;
+  }
+  html[data-theme="dark"] #pPayoga button.active,
+  html[data-theme="dark"] #pPayoga .sub-tab.active,
+  html[data-theme="dark"] #pPayoga [data-pyg].active {
+    color: #38bdf8 !important;
+    border-bottom-color: #38bdf8 !important;
+  }
+  html[data-theme="dark"] #pPayoga .pyg-card,
+  html[data-theme="dark"] #pPayoga > div {
+    background-color: var(--bg, #141d21) !important;
+    color: var(--text, #e2e8f0) !important;
+  }
+  html[data-theme="light"] #pPayoga .pyg-card,
+  html[data-theme="light"] #pPayoga > div {
+    background-color: var(--bg, #f1f5f9) !important;
+    color: var(--text, #1e293b) !important;
+  }
+
+  /* ၄။ စာမျက်နှာသစ်များ အပေါ်ပိုင်း ကပ်စေ့စေရန် */
+  body.sub-page-mode #mainContainer,
+  body.kp-mode #mainContainer {
+    padding-top: 4px !important;
+    margin-top: 0 !important;
+  }
+
+/* ---- 44 id="jyUnifiedMasterCss" ---- */
+  /* ၁။ Settings အလင်း/အမှောင် အရောင်စနစ် အတိအကျ (Exact Palette) */
+  :root, html[data-theme="light"] {
+    --exact-bar: #1160a8;
+    --exact-bg: #f4f6f8;
+    --exact-surface: #ffffff;
+    --exact-line: #e0e6ed;
+    --exact-ink: #1a202c;
+    --exact-muted: #64748b;
+  }
+  html[data-theme="dark"], body.dark {
+    --exact-bar: #1e2a2f;
+    --exact-bg: #141d20;
+    --exact-surface: #182226;
+    --exact-line: #26343a;
+    --exact-ink: #eceff1;
+    --exact-muted: #90a4ae;
+  }
+
+  /* စာမျက်နှာအားလုံး နောက်ခံနှင့် ကတ်ပြားများ ညှိခြင်း */
+  html, body, #mainContainer, .panel, #jyotishAppHome, #jy-pyg-overlay {
+    background-color: var(--exact-bg) !important;
+    color: var(--exact-ink) !important;
+  }
+  .ja-card, .card, .jy-ext-card, .ja-modal-box,
+  #pMatch, #pMatch table, #pCentury table, #pPayoga .pyg-box {
+    background-color: var(--exact-surface) !important;
+    color: var(--exact-ink) !important;
+    border-color: var(--exact-line) !important;
+  }
+
+  /* အဋ္ဌကူဋ (#pMatch) နှင့် Input/Select အလင်း/အမှောင် စာညှိခြင်း */
+  html:not([data-theme="dark"]) input,
+  html:not([data-theme="dark"]) select,
+  html:not([data-theme="dark"]) textarea {
+    background-color: #ffffff !important;
+    color: #1a202c !important;
+    border: 1px solid #cbd5e1 !important;
+  }
+  html[data-theme="dark"] input,
+  html[data-theme="dark"] select,
+  html[data-theme="dark"] textarea {
+    background-color: #1e2a2f !important;
+    color: #eceff1 !important;
+    border: 1px solid #2e3f47 !important;
+  }
+  html:not([data-theme="dark"]) #pMatch th { background-color: #eef2f6 !important; color: #1a202c !important; }
+  html:not([data-theme="dark"]) #pMatch td { background-color: #ffffff !important; color: #1a202c !important; }
+  html[data-theme="dark"] #pMatch th { background-color: #1e2a2f !important; color: #eceff1 !important; }
+  html[data-theme="dark"] #pMatch td { background-color: #182226 !important; color: #eceff1 !important; }
+
+  /* ၂။ နဖူးစီးဘား ၂ ခု တိကျစွာ ခွဲခြားထိန်းချုပ်ခြင်း (လုံးဝ မှိတ်တုတ်မဖြစ်စေရန်) */
+  #topSwipeBar, #jySubBarClean, #jyotishAppHome::before, #jyotishAppHome .ja-header {
+    background: var(--exact-bar) !important;
+    transition: none !important;
+    animation: none !important;
+  }
+
+  /* ပင်မဇာတာခွင် ☰ ဘေးက အိမ်ပုံစံ ဖြုတ်ထားရန် */
+  #topSwipeBar #btnJyHome { display: none !important; }
+
+  /* (က) ပင်မဇာတာခွင် (chart-mode) -> #topSwipeBar (ခဲတံ+နာရီ) + Tab ၅ ခု ပြသမည် */
+  html body.chart-mode #topSwipeBar {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: 50px !important;
+    z-index: 95000 !important;
+  }
+  html body.chart-mode #mainTabs {
+    display: flex !important;
+    position: fixed !important;
+    top: 50px !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: 44px !important;
+    background: var(--exact-bar) !important;
+    z-index: 94999 !important;
+  }
+  html body.chart-mode #jy-header-spacer-r4 {
+    display: block !important;
+    height: 94px !important;
+    min-height: 94px !important;
+  }
+  html body.chart-mode #jySubBarClean {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
+  /* (ခ) KP စနစ် ဘာဝ (kp-mode) -> #topSwipeBar (ခဲတံ+နာရီ) ကိုသာ ပြသမည် */
+  html body.kp-mode #topSwipeBar {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: 50px !important;
+    z-index: 95000 !important;
+  }
+  html body.kp-mode #jySubBarClean,
+  html body.kp-mode #mainTabs,
+  html body.kp-mode #jy-header-spacer-r4 {
+    display: none !important;
+  }
+  html body.kp-mode #mainContainer {
+    padding-top: 52px !important;
+    margin-top: 0 !important;
+  }
+
+  /* (ဂ) ကျန်စာမျက်နှာမှန်သမျှ (sub-page-mode) -> #jySubBarClean (Drawer + လခြမ်း + အိမ်) ကိုသာ ပြသမည် */
+  html body.sub-page-mode #topSwipeBar,
+  html body.sub-page-mode #mainTabs,
+  html body.sub-page-mode #jy-header-spacer-r4 {
+    display: none !important;
+  }
+  html body.sub-page-mode #jySubBarClean {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    height: 50px !important;
+    padding: 0 10px !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    z-index: 90000 !important;
+    box-sizing: border-box !important;
+  }
+  #jySubBarClean button {
+    width: 38px !important;
+    min-width: 38px !important;
+    max-width: 38px !important;
+    height: 38px !important;
+    flex: 0 0 38px !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    color: #ffffff !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  html body.sub-page-mode #mainContainer {
+    padding: 50px 0 30px 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+  }
+  html body.sub-page-mode .panel.active {
+    margin-top: 0 !important;
+    padding: 8px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  html body.sub-page-mode #pSettings.active { padding: 0 !important; }
+  #jy-pyg-overlay.open { top: 50px !important; height: calc(100dvh - 50px) !important; z-index: 89000 !important; }
+  #jy-pyg-hdr { display: none !important; }
+
+  /* ၃။ Drawer မီနူး (94px နယ်နိမိတ် + Scroll အပြည့်) */
+  #drawerBg, #drawerPanel { z-index: 2147483647 !important; }
+  #drawerPanel {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100dvh !important;
+    background-color: var(--exact-surface) !important;
+    color: var(--exact-ink) !important;
+  }
+  #drawerPanel > div:first-child {
+    flex: 0 0 94px !important;
+    height: 94px !important;
+    background: var(--exact-bar) !important;
+    display: flex !important;
+    align-items: center !important;
+    padding: 0 14px !important;
+    box-sizing: border-box !important;
+  }
+  #drawerPanel .drawer-list {
+    flex: 1 1 auto !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    touch-action: pan-y !important;
+    padding-bottom: 40px !important;
+  }
+  #drawerPanel .drawer-list button {
+    background-color: var(--exact-surface) !important;
+    color: var(--exact-ink) !important;
+    border-bottom: 1px solid var(--exact-line) !important;
+  }
+
+  /* ၄။ Home Screen (ဖိုင်အဖွင့် ကတ်ပြား ၁၅ ခု - လုံးဝ မလှုပ်ခါစေရန်) */
+  #jyotishAppHome, #jyotishAppHome *, .ja-card, .ja-grid {
+    transition: none !important;
+    animation: none !important;
+  }
+  .ja-card {
+    background: var(--exact-surface) !important;
+    color: var(--exact-ink) !important;
+    border: 1px solid var(--exact-line) !important;
+    min-height: 105px !important;
+    padding: 14px 6px !important;
+    border-radius: 16px !important;
+  }
+  .ja-icon { color: #283593 !important; font-size: 28px !important; }
+  html[data-theme="dark"] .ja-icon { color: #4db6ac !important; }
+  .ja-title { color: var(--exact-ink) !important; font-size: 0.78rem !important; }
+  .ja-sub { color: var(--exact-muted) !important; font-size: 0.66rem !important; }
+
+  /* ၅။ အစက် ၃ စက် မီနူး နှင့် Modal များ */
+  #dotsDropdownMenu {
+    background: var(--exact-bar) !important;
+    width: 230px !important;
+    padding: 0 !important;
+    border-radius: 6px !important;
+    overflow: hidden !important;
+    z-index: 2147483645 !important;
+  }
+  #dotsDropdownMenu button {
+    width: 100% !important;
+    padding: 13px 16px !important;
+    background: transparent !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-bottom: 1px solid rgba(255,255,255,0.14) !important;
+    text-align: left !important;
+    font-size: 0.88rem !important;
+  }
+  #modalDefaultPlace.open { display: flex !important; z-index: 2147483647 !important; }
+
+  /* ၆။ KP တိုင်ထောင် Tab & Extra Astro Panel */
+  #kpHoraryInlineBox {
+    margin-top: 10px;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid var(--exact-line);
+    background-color: var(--exact-surface);
+  }
+  .jy-ext-card {
+    background: var(--exact-surface);
+    border: 1px solid var(--exact-line);
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 10px;
+  }
+  .jy-ext-title { font-weight: 700; font-size: 0.95rem; margin-bottom: 8px; border-bottom: 1px solid var(--exact-line); padding-bottom: 6px; }
+  .jy-ext-tbl { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+  .jy-ext-tbl th, .jy-ext-tbl td { padding: 7px 6px; border-bottom: 1px solid var(--exact-line); text-align: left; }
+
+/* ---- 45 id="jyNativePayogaStandardPageCss" ---- */
+  #jyotishAppHome {
+    position: fixed !important;
+    inset: 0 !important;
+    background-color: #f3f5f8 !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    z-index: 2147483640 !important;
+  }
+  html[data-theme="dark"] #jyotishAppHome {
+    background-color: #141d20 !important;
+  }
+  #jyotishAppHome::before {
+    content: "" !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: 155px !important;
+    background: linear-gradient(180deg, #0077ea 0%, #0095ff 100%) !important;
+    border-bottom-left-radius: 26px !important;
+    border-bottom-right-radius: 26px !important;
+    z-index: 0 !important;
+  }
+  html[data-theme="dark"] #jyotishAppHome::before {
+    background: linear-gradient(180deg, #1e2a2f 0%, #26343a 100%) !important;
+  }
+  #jyotishAppHome .ja-header {
+    position: relative !important;
+    z-index: 2 !important;
+    background: transparent !important;
+    padding: 16px 18px 10px 18px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+  }
+  #jyotishAppHome .ja-header h1,
+  #jyotishAppHome .ja-header span,
+  #jyotishAppHome .ja-header div {
+    color: #ffffff !important;
+    font-size: 1.25rem !important;
+    font-weight: 700 !important;
+  }
+  #jyotishAppHome .ja-grid {
+    position: relative !important;
+    z-index: 2 !important;
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 12px !important;
+    padding: 8px 14px 40px 14px !important;
+  }
+  #jyotishAppHome .ja-card {
+    background-color: #ffffff !important;
+    border: 1px solid #eef1f5 !important;
+    border-radius: 18px !important;
+    padding: 16px 6px !important;
+    min-height: 112px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04) !important;
+  }
+  html[data-theme="dark"] #jyotishAppHome .ja-card {
+    background-color: #182226 !important;
+    border-color: #26343a !important;
+  }
+  #jyotishAppHome .ja-icon { color: #283593 !important; font-size: 30px !important; margin-bottom: 8px !important; }
+  html[data-theme="dark"] #jyotishAppHome .ja-icon { color: #4db6ac !important; }
+  #jyotishAppHome .ja-title { color: #374151 !important; font-size: 0.78rem !important; font-weight: 600 !important; }
+  html[data-theme="dark"] #jyotishAppHome .ja-title { color: #eceff1 !important; }
+  #jyotishAppHome .ja-sub { color: #6b7280 !important; font-size: 0.65rem !important; margin-top: 2px !important; }
+  html[data-theme="dark"] #jyotishAppHome .ja-sub { color: #90a4ae !important; }
+
+  html body.home-cards-open #topSwipeBar,
+  html body.home-cards-open #mainTabs,
+  html body.home-cards-open #jySubBarClean,
+  html body:has(#jyotishAppHome[style*="flex"]) #topSwipeBar,
+  html body:has(#jyotishAppHome[style*="flex"]) #mainTabs,
+  html body:has(#jyotishAppHome[style*="flex"]) #jySubBarClean {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
+  #pPayoga.active {
+    display: block !important;
+    padding: 8px 8px 60px 8px !important;
+  }
+  #pPayoga #jy-pyg-overlay {
+    position: static !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    z-index: 1 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+  #pPayoga #jy-pyg-hdr { display: none !important; }
+  #pPayoga #jy-pyg-vp { height: auto !important; overflow: hidden !important; }
+  html:not([data-theme="dark"]) #pPayoga button { color: #1a202c !important; }
+  html:not([data-theme="dark"]) #pPayoga button.active,
+  html:not([data-theme="dark"]) #pPayoga .jy-pyg-tab-active {
+    color: #1160a8 !important;
+    font-weight: 700 !important;
+  }
+  #drBtnHomeCardsRestored { display: none !important; }
+  #noteModal { z-index: 2147483647 !important; }
+
+/* ---- 46 id="jyPolishPayogaColorsAndDrawerTouchCss" ---- */
+  /* ၁။ ပယောဂနက္ခတ် (#jy-pyg-tabs) Tab စာသားများ အလင်း/အမှောင် မြင်သာစေရန် */
+  html[data-theme="dark"] #jy-pyg-tabs .jy-pyg-tab {
+    color: #90a4ae !important;
+  }
+  html[data-theme="dark"] #jy-pyg-tabs .jy-pyg-tab.jy-pyg-tab-active,
+  html[data-theme="dark"] #jy-pyg-tabs button.active {
+    color: #4db6ac !important;
+    font-weight: 700 !important;
+  }
+
+  html:not([data-theme="dark"]) #jy-pyg-tabs .jy-pyg-tab {
+    color: #475569 !important;
+  }
+  html:not([data-theme="dark"]) #jy-pyg-tabs .jy-pyg-tab.jy-pyg-tab-active,
+  html:not([data-theme="dark"]) #jy-pyg-tabs button.active {
+    color: #1160a8 !important;
+    font-weight: 700 !important;
+  }
+
+  /* ၂။ ပယောဂနက္ခတ် အတွင်းရှိ Dropdown များနှင့် Zoom/Input အကွက်များ အလင်း/အမှောင် ညှိခြင်း */
+  html[data-theme="dark"] #pPayoga select,
+  html[data-theme="dark"] #pPayoga input,
+  html[data-theme="dark"] #pPayoga button,
+  html[data-theme="dark"] #pPayoga [style*="background:#fff"],
+  html[data-theme="dark"] #pPayoga [style*="background: #fff"],
+  html[data-theme="dark"] #pPayoga [style*="background-color: rgb(255, 255, 255)"] {
+    background-color: #1e2a2f !important;
+    color: #eceff1 !important;
+    border-color: #2e3f47 !important;
+  }
+  html:not([data-theme="dark"]) #pPayoga select,
+  html:not([data-theme="dark"]) #pPayoga input,
+  html:not([data-theme="dark"]) #pPayoga button {
+    background-color: #ffffff !important;
+    color: #1a202c !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  /* ၃။ Drawer မီနူး အထက်/အောက် ဆွဲနိုင်ရန် နှင့် ဘေးတိုက်ပွတ်ဆွဲ တွန်းပိတ်နိုင်ရန် */
+  #drawerBg.open,
+  #drawerBg.open #drawerPanel,
+  #drawerBg.open .drawer-list {
+    pointer-events: auto !important;
+    touch-action: pan-y !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    z-index: 2147483647 !important;
+  }
+
+/* ---- ဇယား စာသား သေသပ်ရေး ---- */
+table th, table td { line-height:1.55; vertical-align:middle; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+table th { font-weight:700; }
+/* ---- ဆက်သွယ်ရန် / ဖောင့် ---- */
+#mhkContact { position:fixed; inset:0; z-index:2147483646; display:none; align-items:center; justify-content:center; background:rgba(0,0,0,.6); padding:16px; }
+#mhkContact > div { background:#fff; color:#10222e; border-radius:12px; padding:20px; width:100%; max-width:320px; text-align:center; line-height:2; }
+#mhkContact button { margin-top:10px; padding:8px 28px; border:0; border-radius:8px; background:#155799; color:#fff; }
+#mhkToast { position:fixed; left:50%; bottom:calc(24px + env(safe-area-inset-bottom,0px)); transform:translateX(-50%); z-index:2147483647; background:#155799; color:#fff; padding:8px 16px; border-radius:20px; font-size:14px; white-space:nowrap; display:none; }
+@media (max-width:430px){ html body #topSwipeBar .app-bar-right { gap:0 !important; } html body #topSwipeBar .app-bar-right .icon-btn { min-width:29px !important; width:29px !important; padding:0 !important; margin:0 !important; } html body #topSwipeBar { padding-left:4px !important; padding-right:4px !important; } html body #topSwipeBar .app-title { font-size:13px !important; } }
+.app-bar-left { flex:1 1 auto; min-width:0; overflow:hidden; }
+.app-bar-right { flex:0 0 auto; }
+.app-title { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+
+/* ---- ဖန်ကြည်ရောင် ခလုတ် / tab ---- */
+html body button:not(#_g):not(.icon-btn), html body .m-tab:not(#_g) {
+  background-image:linear-gradient(180deg,rgba(186,230,253,.30),rgba(56,189,248,.10) 55%,rgba(14,165,233,.16)) !important;
+  border:1px solid rgba(125,211,252,.55) !important; border-radius:10px !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 2px 6px rgba(2,132,199,.18) !important;
+}
+html body .m-tab.active:not(#_g) { background-image:linear-gradient(180deg,rgba(186,230,253,.55),rgba(14,165,233,.35)) !important; }
+html body button:not(#_g):not(.icon-btn):active { filter:brightness(1.15); }
+/* ---- ဇာတာ ဖွင့်/ဖျက်၊ သိမ်း ---- */
+html body #modalOpenChart .jm-app-dialog, html body #modalSaveChart .jm-app-dialog { border-radius:18px !important; overflow:hidden; border:1px solid rgba(125,211,252,.45) !important; }
+html body #modalOpenChart .jm-saved-card { border-radius:14px !important; border:1px solid rgba(56,189,248,.45) !important; background-image:linear-gradient(135deg,rgba(186,230,253,.22),rgba(14,165,233,.08)) !important; margin-bottom:10px; display:flex; align-items:center; }
+#jyotishSavedList:empty::after { content:"သိမ်းထားသော ဇာတာ မရှိသေးပါ"; display:block; text-align:center; padding:32px 8px; opacity:.65; }
+/* ---- PDF progress ကဒ် ---- */
+#mhkProg { position:fixed; inset:0; z-index:2147483647; display:none; align-items:center; justify-content:center; background:rgba(0,0,0,.5); padding:20px; }
+#mhkProg > div { width:100%; max-width:300px; padding:20px; border-radius:18px; background:#12303f; color:#fff; border:1px solid rgba(125,211,252,.6); text-align:center; line-height:2; }
+#mhkProg .mhkBar { height:12px; margin:10px 0; border-radius:8px; overflow:hidden; background:rgba(255,255,255,.15); }
+#mhkProg i { display:block; height:100%; width:0; background:linear-gradient(90deg,#7dd3fc,#0ea5e9); transition:width .15s; }
+html body #drawerPanel button:not(#_g):not(#_h) { background-image:none !important; box-shadow:none !important; border:1px solid rgba(125,211,252,.22) !important; border-radius:10px !important; margin-bottom:3px; }
